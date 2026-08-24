@@ -1,1420 +1,1136 @@
-# Cirque Desktop Help
+# Cirque Help
 
-Cirque Desktop is a Windows music client for Navidrome and compatible Subsonic API servers. This guide is written as a practical user manual: find the topic you need, follow the steps, then use the checks at the end of the section if something does not behave as expected.
+Cirque is an Android music client for Navidrome and compatible Subsonic API servers. This guide is written as a practical user manual: find the thing you want to do, follow the steps, then use the checks at the end of the section if something does not work.
 
-The guide is grouped by task: setup, settings, audio, library, playback, downloads, support, and troubleshooting.
+Cirque now supports phone, tablet, Android Auto, and Android TV from one shared playback core. Some sections of this guide are still naturally phone-first because touch workflows remain denser, but Android Auto and Android TV are both active supported experiences rather than side experiments.
 
 ## Index
 
-### Getting Started
-
-1. [What Cirque Desktop Supports](#what-cirque-desktop-supports)
+1. [Confirm You Are On The Right Build](#confirm-you-are-on-the-right-build)
 2. [Before You Connect](#before-you-connect)
 3. [First Run Setup](#first-run-setup)
 4. [Connection Types](#connection-types)
 5. [Settings And Saved Connections](#settings-and-saved-connections)
-6. [Display And Themes](#display-and-themes)
-7. [Privacy And Licenses](#privacy-and-licenses)
+6. [Offline Mode](#offline-mode)
+7. [Home](#home)
+8. [Library Albums](#library-albums)
+9. [Library Artists](#library-artists)
+10. [Library Songs](#library-songs)
+11. [Library Playlists](#library-playlists)
+12. [Library Favorites](#library-favorites)
+13. [Library Downloads](#library-downloads)
+14. [Skip / Dislike Songs](#skip--dislike-songs)
+15. [Library AI Tags](#library-ai-tags)
+16. [Library Podcasts](#library-podcasts)
+17. [Library Folders](#library-folders)
+18. [Search](#search)
+19. [Album Detail And Starting Playback](#album-detail-and-starting-playback)
+20. [Mini-Player](#mini-player)
+21. [Playing Screen](#playing-screen)
+22. [Queue, Shuffle, And Repeat](#queue-shuffle-and-repeat)
+23. [Download Network And Storage Settings](#download-network-and-storage-settings)
+24. [Streaming Quality](#streaming-quality)
+25. [Background Playback And System Controls](#background-playback-and-system-controls)
+26. [Bluetooth Audio](#bluetooth-audio)
+27. [Pulse](#pulse)
+28. [Donationware](#donationware)
+29. [Troubleshooting](#troubleshooting)
+30. [What Is Still Planned](#what-is-still-planned)
+31. [Project Tracking](#project-tracking)
 
-### Pulse
+## Confirm You Are On The Right Build
 
-8. [Pulse - Quick Start](#pulse---quick-start)
-9. [Pulse](#pulse)
+Use this section after installing a new APK, especially if a feature appears to be missing.
 
-### Audio Profiles
+### How to check
 
-10. [Audio Profiles - Quick Start](#audio-profiles---quick-start)
-11. [Audio Profiles - Overview And Routing](#audio-profiles---overview-and-routing)
-12. [Audio Profiles - Parametric EQ](#audio-profiles---parametric-eq)
-13. [Audio Profiles - Dynamic EQ](#audio-profiles---dynamic-eq)
-14. [Audio Profiles - Gate And Compressor](#audio-profiles---gate-and-compressor)
-15. [Audio Profiles - Exciter Width And Crossfeed](#audio-profiles---exciter-width-and-crossfeed)
-16. [Audio Profiles - Convolution Reverb](#audio-profiles---convolution-reverb)
-17. [Audio Profiles - Presets And AutoEQ](#audio-profiles---presets-and-autoeq)
+1. Open Cirque.
+2. Open `Settings`.
+3. Find `About`.
+4. Confirm the app name is `Cirque`.
+5. Confirm the package is `com.cirque.music`.
+6. Confirm the version shown in About matches the newest APK you installed.
 
-### Home And Library
+### Current release APK
 
-18. [Offline Mode](#offline-mode)
-19. [Home](#home)
-20. [Library Albums](#library-albums)
-21. [Library Artists](#library-artists)
-22. [Library Songs](#library-songs)
-23. [Library Genres](#library-genres)
-24. [Library Folders](#library-folders)
-25. [Library Playlists](#library-playlists)
-26. [Starring And Favorites](#starring-and-favorites)
-27. [Library Downloads](#library-downloads)
-28. [Search](#search)
-29. [Album Detail And Starting Playback](#album-detail-and-starting-playback)
+```text
+downloads/cirque-0.1.161.apk
+```
 
-### Playback
+### Note
 
-30. [Mini-Player](#mini-player)
-31. [Playing Screen](#playing-screen)
-32. [Queue Shuffle And Repeat](#queue-shuffle-and-repeat)
-33. [Streaming Quality](#streaming-quality)
-34. [Background Playback And System Controls](#background-playback-and-system-controls)
-35. [Listening History Sync](#listening-history-sync)
-36. [Bluetooth And Windows Audio Outputs](#bluetooth-and-windows-audio-outputs)
-
-### Smart Mixes And Support
-
-37. [Smart Mixes And Playlists](#smart-mixes-and-playlists)
-38. [Download Network And Storage Settings](#download-network-and-storage-settings)
-39. [Keyboard Shortcuts](#keyboard-shortcuts)
-40. [System Tray](#system-tray)
-41. [Support Cirque](#support-cirque)
-42. [Release Notes](#release-notes)
-43. [Troubleshooting](#troubleshooting)
-44. [Glossary](#glossary)
-45. [What Is Still Planned](#what-is-still-planned)
-
----
-
-## What Cirque Desktop Supports
-
-Cirque Desktop connects to your own Navidrome server and lets you browse, search, queue, play, download, and manage your music library from Windows. It does not connect to a streaming subscription service.
-
-### How to use it
-
-1. Open Cirque Desktop.
-2. Save at least one connection to your Navidrome or compatible Subsonic server.
-3. Use the navigation strip to move between `Home`, `Search`, `Library`, `Now Playing`, `Help`, `Pulse`, and `Settings`.
-4. Open albums, artists, songs, playlists, downloads, and favorites directly from cards, lists, or context menus.
-5. Use the mini-player or Playing screen to control queue, shuffle, repeat, and transport.
-
-### Notes
-
-- Cirque Desktop is built around your personal server library.
-- Playback queue, recent searches, display preferences, audio profiles, and download state are stored locally on this Windows device.
-- Downloads are supported for albums, playlists, and tracks.
-- Smart Mixes are supported from Home, Genres, Favorites, and Artist detail.
-- Pulse recaps are supported when the optional Navidrome Pulse plugin is installed.
-- Audio Profiles support EQ, dynamics, stereo shaping, reverb, presets, local AutoEQ import, and route assignment when the `NAudio DSP` engine is selected.
-
-[Back to Index](#index)
-
----
+- The old prototype used a different package. If Android still shows the old app, uninstall `com.navidromestreamer`.
+- The current release package is `com.cirque.music`.
+- Android Auto and Android TV are both supported, but the host device controls some final layout behaviour.
 
 ## Before You Connect
 
-Cirque Desktop needs a reachable Navidrome or compatible Subsonic API server before it can show your music.
+Cirque needs a reachable Navidrome or Subsonic-compatible server before it can show your music.
 
-### How to use it
+### You need
 
-1. Confirm your Navidrome server is already running.
-2. Gather the server address, port, protocol, username, and password.
-3. Decide whether the connection is local, VPN/Tailscale, public HTTPS domain, or custom.
-4. Test the address in a normal web browser first if you are unsure.
+- An Android phone.
+- A running Navidrome server or compatible Subsonic API server.
+- The server address, such as an IP address, hostname, MagicDNS name, or domain.
+- The server port. Standard Navidrome is usually `4533`.
+- The protocol: `HTTP` or `HTTPS`.
+- Your Navidrome username.
+- Your Navidrome password.
+- Network access from the phone to the server.
 
-### Notes
+### Common examples
 
-- Typical local Navidrome setups use `http` on port `4533`.
-- Typical reverse-proxy setups use `https` on port `443`.
-- You can paste a full URL into the address field and Cirque will split it into address, port, and protocol when possible.
-- Windows desktop connectivity depends on the active network route, local firewall rules, and server reachability.
+Local Navidrome server:
 
-### If something is wrong
+```text
+Address: 192.168.1.50
+Port: 4533
+Protocol: HTTP
+```
 
-- If the server does not load in your browser, fix that first before troubleshooting Cirque.
-- If you use Tailscale or another VPN, connect it before testing the profile.
-- If the address works in a browser but not in Cirque, check the saved port, protocol, and password.
+Tailscale server:
 
-[Back to Index](#index)
+```text
+Address: 100.100.100.50
+Port: 4533
+Protocol: HTTP
+```
 
----
+HTTPS reverse proxy:
+
+```text
+Address: music.example.com
+Port: 443
+Protocol: HTTPS
+```
+
+You can paste a full URL into the Address field. Cirque will split it into address, port, and HTTP/HTTPS.
+
+Examples:
+
+```text
+http://192.168.1.50:4533
+https://music.example.com
+https://music.example.com:8443
+```
 
 ## First Run Setup
 
-First Run Setup appears when Cirque Desktop has no saved server profile.
+First Run Setup appears automatically when no server is saved.
 
 ### How to use it
 
-1. Open Cirque Desktop.
-2. Choose the connection type.
-3. Enter the server address.
-4. Confirm the port.
-5. Choose `http` or `https`.
-6. Enter your username.
-7. Enter your password.
-8. Click `Test Connection`.
-9. Read the success or error result.
-10. Click `Test and Save` or `Save Profile` when the connection works.
+1. Open Cirque.
+2. Read the phone-focused build notice.
+3. Choose the connection type before entering the address.
+4. Use `Local` if the phone and server are on the same Wi-Fi.
+5. Use `Tailscale/VPN` if the phone reaches the server through Tailscale, MagicDNS, WireGuard, or another VPN.
+6. Use `Domain/HTTPS` if you use a reverse proxy or public domain.
+7. Use `Custom` if you know the exact address, port, and protocol.
+8. Enter the server Address.
+9. Check Port. The default is `4533`.
+10. Select `HTTP` or `HTTPS`. The active chip is highlighted.
+11. Enter your username.
+12. Enter your password.
+13. Choose `Original` or `Transcode MP3` streaming.
+14. Tap `Test Connection`.
+15. Read the success or error dialog.
+16. Tap `Test and Save` when the connection works.
 
-### Notes
+### Auto-detect during setup
 
-- Desktop uses explicit connection types and saved profiles for long-term connection management.
-- Auto-detect is available for local setups and fills the editor only. It does not save or switch profiles until you confirm.
-- The same `Settings > Connection` page is also the long-term connection management surface after first run.
+Use `Auto-detect Server` only when all of these are true:
 
-### If something is wrong
+- Connection type is `Local`.
+- Your phone is on the same Wi-Fi as the server.
+- Navidrome is reachable on the port shown in the Port field.
+- The selected `HTTP` or `HTTPS` option matches the local server.
 
-- If test fails, confirm the same address opens in a browser on the same Windows machine.
-- If test succeeds but nothing loads later, re-open the profile and confirm you saved the correct password.
-- If the server changed address, port, or protocol, update those values before saving again.
+Auto-detect scans the current local subnet using the selected port and protocol. It does not search Tailscale, VPN, public domains, reverse proxy names, or custom internet routes.
 
-[Back to Index](#index)
+### If setup fails
 
----
+- Confirm the server opens in the phone browser.
+- Confirm Tailscale or the VPN is connected before testing a VPN address.
+- Confirm the port is correct.
+- Confirm the HTTP/HTTPS selection matches the address you use in a browser.
+- Re-enter the password carefully and test again.
 
 ## Connection Types
 
-Connection type tells Cirque Desktop how to treat the address you enter and which saved profile should be preferred during automation.
+Connection type controls how Cirque tests and saves your server details.
 
-### How to use it
+### Local
+
+Use `Local` for a server on the same Wi-Fi network.
+
+Steps:
+
+1. Select `Local`.
+2. Tap `Auto-detect Server`, or type the local IP address manually.
+3. Leave Port as `4533` unless your Navidrome server uses a different port.
+4. Select `HTTP` for a normal local Navidrome server, or `HTTPS` if your local server is configured for TLS.
+5. Enter username and password.
+6. Tap `Test Connection`.
+7. Save when successful.
+
+### Tailscale/VPN
+
+Use `Tailscale/VPN` when the phone reaches Navidrome through a private network.
+
+Steps:
+
+1. Connect Tailscale or your VPN on the phone.
+2. Select `Tailscale/VPN`.
+3. Enter the Tailscale IP, MagicDNS name, VPN hostname, or VPN IP.
+4. Leave Port as `4533` unless your server uses another port.
+5. Select `HTTP` unless you configured TLS for that private address.
+6. Enter username and password.
+7. Tap `Test Connection`.
+8. Save when successful.
+
+Examples:
+
+```text
+music-server
+music-server.tailnet-name.ts.net
+100.100.100.50
+```
+
+### Domain/HTTPS
+
+Use `Domain/HTTPS` for a public domain or reverse proxy.
+
+Steps:
+
+1. Select `Domain/HTTPS`.
+2. Enter the domain, for example `music.example.com`.
+3. Select `HTTPS`.
+4. Use Port `443` for normal HTTPS, or the custom port your proxy uses.
+5. Enter username and password.
+6. Tap `Test Connection`.
+7. Save when successful.
+
+### Custom
+
+Use `Custom` when you want Cirque to test exactly what you enter.
+
+Steps:
+
+1. Select `Custom`.
+2. Enter the exact address.
+3. Enter the exact port.
+4. Select the exact protocol.
+5. Enter username and password.
+6. Tap `Test Connection`.
+7. Save when successful.
+
+### Saved profiles
+
+Cirque now supports desktop-style named saved profiles. Each saved profile stores its own connection type, address, port, HTTP/HTTPS choice, username, and secure login token.
+
+How to use profiles:
 
 1. Open `Settings`.
-2. Click `Connection`.
-3. Choose one of the connection types:
-   - `Local / LAN`
-   - `Tailscale / VPN`
-   - `Domain / HTTPS`
-   - `Custom`
-4. Enter the address, port, protocol, username, and password for that profile.
-5. Click `Test Connection`.
-6. Save the profile when it succeeds.
+2. Tap `Connection`.
+3. Under `Saved Profiles`, tap an existing profile to make it active, or tap `New Profile` to create another one.
+4. Enter a profile name such as `Production`, `Test`, `Travel VPN`, or `Local Backup`.
+5. Choose the connection type that fits that profile: `Local`, `Tailscale/VPN`, `Domain/HTTPS`, or `Custom`.
+6. Enter the server details.
+7. Tap `Test and Save`.
+8. Return later and tap any saved profile to switch to it.
 
-### Notes
-
-- `Local / LAN` is for a server on the same network as the Windows PC.
-- `Tailscale / VPN` is for private mesh or VPN routes such as Tailscale, WireGuard, or MagicDNS.
-- `Domain / HTTPS` is for public domain or reverse-proxy access, usually on port `443`.
-- `Custom` exists for unusual cases that do not match the standard patterns.
-- You can keep multiple saved profiles and let automation choose the first reachable one in this order:
-  1. `Local / LAN`
-  2. `Tailscale / VPN`
-  3. `Domain / HTTPS`
-  4. `Custom`
-
-### If something is wrong
-
-- If `Local / LAN` auto-detect does not find anything, enter the address manually.
-- If a VPN profile works only sometimes, confirm the VPN is fully connected before running connection automation.
-- If a public domain works in a browser but not in Cirque, verify the profile is saved as `https` and the correct public port.
-
-[Back to Index](#index)
-
----
+For Domain/HTTPS, paste the browser URL into Address when you are unsure. Cirque uses that manual hint to fill the domain, port, and HTTPS choice.
 
 ## Settings And Saved Connections
 
-Settings is organised into focused pages so you can find what you need quickly. Connection is where you add and manage server profiles. The other pages cover playback quality, offline use, display, Pulse, audio profiles, support, and diagnostics.
+Settings opens as a menu of focused pages instead of one long form. Use it to update connection details, change streaming mode, turn Offline Mode on or off, control downloads, change display chips, review planned features, read About, and access donation links.
 
-### How to use it
+Connection also includes automatic profile selection. You can choose which saved profile Cirque should use for home network, away network / Tailscale, and mobile fallback.
 
-1. Open `Settings`.
-2. Click `Connection` to add, test, save, load, update, or delete server profiles.
-3. Click `Playback` to change streaming mode, crossfade, manual skip behavior, and playback engine.
-4. Click `Offline & Downloads` to manage Offline Mode, network policy, storage limit, repair actions, and download location.
-5. Click `Display` to manage theme, accent color, navigation strip position, chip visibility, sidebar width, and artwork cache.
-6. Click `Pulse` to refresh or review recap behavior when the plugin is installed.
-7. Click `Audio Profiles` to create, assign, import, and compare listening profiles.
-8. Click `Genre Groups` to merge raw genres into cleaner local display groups.
-9. Click `About & Support` to open diagnostics, release notes, support tools, and donation options.
+### Settings pages
 
-### Notes
+- `Connection`: server profiles, address, port, username, password, test, save, and clear.
+- `Playback`: streaming mode and future playback options.
+- `Offline & Downloads`: Offline Mode, download network protection, storage limit, and download location.
+- `Display`: Home shortcut chips, Downloads filter chips, AI Tags category visibility, theme, accent, and control-strip position.
+- `Future Features`: disabled placeholders for features that may be built later.
+- `About & Support`: version, package, current device support, and donationware links.
 
-- Saved profiles remain available across restarts.
-- Deleting a saved profile also removes its protected stored credential.
-- Automation is opt-in. It does not switch profiles unless you enable it.
-- Offline fallback is separate from connection automation and only triggers if you enabled that behavior.
-- Navigation strip position, sidebar width, chip visibility, Offline Mode, diagnostics verbosity, and other user preferences persist across restart.
-
-### If something is wrong
-
-- If no saved profile appears, go back to `Settings > Connection` and save one explicitly.
-- If you changed your Navidrome password, re-enter the new password in the profile and save again.
-- If automation chose the wrong profile, review the saved types and run `Run Automation Now` again after fixing them.
-
-[Back to Index](#index)
-
----
-
-## Display And Themes
-
-Display controls the visual look and layout of Cirque Desktop.
-
-### How to use it
+### Update the saved connection
 
 1. Open `Settings`.
-2. Click `Display`.
-3. Choose the theme mode:
-   - `Always Dark`
-   - `Always Light`
-   - `Follow Windows`
-4. Choose an accent preset or set a custom hue.
-5. Move the navigation strip to the `Left`, `Right`, `Top`, or `Bottom`.
-6. Show or hide Home shortcut chips, Library chips, and Downloads filter chips.
-7. Resize the left navigation panel if you want more or less room, then leave it where you want it.
-8. Review `Artwork Cache` and refresh or clear it if needed.
+2. Tap `Connection`.
+3. Select the saved profile you want to edit.
+4. Change the profile name, connection type, Address, Port, HTTP/HTTPS, Username, or Password as needed.
+5. Enter the password if you changed any connection detail and Cirque cannot reuse the saved credentials.
+6. Tap `Test Connection`.
+7. Tap `Update and Save` when the test works.
 
-### Notes
-
-- Theme and accent changes apply immediately.
-- Navigation strip position changes apply immediately.
-- Sidebar width is restored automatically when the app reopens.
-- At least one Home shortcut chip and one Downloads filter chip remain enabled so those screens stay usable.
-- Clearing the artwork cache does not delete any music. It only removes locally cached artwork files.
-
-### If something is wrong
-
-- If a theme change does not look right, switch away and back again to force a visible comparison.
-- If artwork seems stale or mismatched, clear the artwork cache and reopen the affected screen.
-- If the navigation rail is on the top or bottom, the compact server-health indicator is hidden to preserve space.
-
-[Back to Index](#index)
-
----
-
-## Privacy And Licenses
-
-Cirque Desktop does not include advertising or third-party analytics. It connects only to the server you configure and stores its working data locally on your Windows device.
-
-### How to use it
+### Clear the current profile
 
 1. Open `Settings`.
-2. Click `About & Support`.
-3. Read the privacy and support information there.
+2. Tap `Connection`.
+3. Select the saved profile you want to remove.
+4. Tap `Clear Current Profile`.
+5. Cirque removes that saved profile.
+6. If another profile exists, Cirque makes another saved profile active. If no profiles remain, the app returns to setup.
 
-### Notes
+### Password behavior
 
-- Cirque stores connection profiles, queue state, recent searches, download state, audio profile settings, and other app preferences locally.
-- Protected credentials are stored locally for the saved profiles you create.
-- Diagnostics remain local unless you explicitly export a support bundle.
-- Donation checkout happens in Stripe-hosted pages in your normal browser, not inside Cirque.
+Cirque does not store the raw password. When you save, Cirque stores token/salt credentials for the Subsonic API.
 
-### If something is wrong
+This means:
 
-- If you plan to share a support bundle, review it before sending it anywhere.
-- If you want to clear local support status or cached artwork, use the explicit settings actions instead of deleting files manually.
+- The password field is blank after saving.
+- A blank password field after saving is expected.
+- You do not need to re-enter the password every time you open Cirque.
+- You do need to re-enter the password when changing or recreating the connection.
 
-[Back to Index](#index)
-
----
-
-## Pulse - Quick Start
-
-Pulse is the optional listening recap feature backed by the Navidrome Pulse plugin.
-
-### How to use it
-
-1. Install and enable the Navidrome Pulse plugin on your server.
-2. Open `Settings`.
-3. Click `Pulse`.
-4. Enable the recap periods you want Cirque to check.
-5. Open the `Pulse` page from navigation.
-6. Click `Refresh`.
-7. Open `Overview` or `Story` mode when recap data is available.
-
-### Notes
-
-- Pulse is optional. Normal browsing and playback do not depend on it.
-- Navigating to Pulse opens directly on the `Overview` dashboard by default.
-- Home can show a Pulse card when recap data is available.
-- Story mode features a complete 13-slide recap reel with dedicated visual histograms for Listening Persona traits (5-axis radar chart + 5 trait progress bars) and Repeat Obsession timelines (daily frequency spike chart + 3D spinning vinyl record animation).
-- Story mode uses bottom detail cards for habit metrics and track stats, eliminating internal panel scrollbars.
-- Weekly, monthly, and yearly behavior depends on the plugin having already produced data.
-- When the active server and Pulse plugin support playback attribution, Pulse can also show `Where You Listened`, `Playback Origins`, `Playback Modes`, `Source By Content`, and `Source x Origin Matrix` sections using friendly labels such as `Windows Desktop`, `Phone`, `Android Auto`, `Album`, `Playlist`, `Search`, `Smart Mix`, `Queue`, `Downloaded`, and `Streamed`.
-
-### If something is wrong
-
-- If Pulse is unavailable, confirm the plugin is installed and the server is reachable.
-- If no recap appears yet, the plugin may still be collecting enough listening data.
-
-[Back to Index](#index)
-
----
-
-## Pulse
-
-Pulse shows plugin-backed weekly, monthly, and yearly listening recaps.
-
-### How to use it
-
-1. Open `Pulse` from the navigation strip.
-2. Choose `Weekly`, `Monthly`, or `Yearly`.
-3. Click `Refresh`.
-4. Use `Overview` for the full recap.
-5. Use `Story` for simplified card-style reading.
-
-### Notes
-
-- Cirque can show summary totals, top artists, top tracks, top genres, plugin-provided listening-shape metrics, and source-attribution sections when the plugin emits them.
-- `Overview` opens by default for instant access to metrics, period filters, and social sharing.
-- `Story` mode presents full 13-slide recap chapters with dedicated radar and frequency histogram visualizers on slides 12 and 13.
-- `Where You Listened` shows overall source-tagged playback breakdown.
-- `Source By Content` shows which source led different content types, such as music or podcasts, when the plugin provides those details.
-- The Home card can be dismissed without removing the recap itself.
-- Pulse system playlists remain hidden from the normal playlist library.
-
-### If something is wrong
-
-- If `Refresh` reports a connection problem, test the active saved profile in `Settings > Connection`.
-- If Pulse content appears out of date, refresh it again after the plugin finishes its next server-side run.
-
-[Back to Index](#index)
-
----
-
-## Audio Profiles - Quick Start
-
-If you have never used EQ or audio processing before, start here. The goal is to get one working profile on desktop in a few minutes, then adjust the details later.
-
-### How to use it
+### Offline Mode
 
 1. Open `Settings`.
-2. Click `Playback`.
-3. Change `Playback Engine` to `NAudio DSP`.
-4. Restart Cirque Desktop.
-5. Open `Settings` again.
-6. Click `Audio Profiles`.
-7. Click `New`.
-8. Enter a profile name.
-9. Enable the profile.
-10. Click `Assign Current Route` if you want the profile tied to the current Windows output device.
-11. Start with one of these:
-    - built-in preset
-    - local AutoEQ import
-    - small manual EQ adjustment
-12. Play music while adjusting the controls.
-13. Click `Save Profile` when the profile sounds right.
+2. Tap `Offline & Downloads`.
+3. Find `Offline Mode`.
+4. Tap `Offline Downloads` to use downloaded albums and playlists only.
+5. Tap `Online Library` to return to normal server browsing and streaming.
 
-### Notes
+When Offline Mode is on, Home does not try to load server shelves and Library opens directly to downloaded music. This is useful when travelling, using airplane mode, or when your server is temporarily unreachable.
 
-- `Windows MediaPlayer` remains the recommended default desktop engine for stability, SMTC integration, and crossfade behavior.
-- `NAudio DSP` is the advanced optional engine used for the full Audio Profiles DSP path.
-- Slider changes preview immediately while playback is running. Saving persists them.
-
-### If something is wrong
-
-- If profile changes do nothing, confirm you restarted after selecting `NAudio DSP`.
-- If the wrong profile applied, open that profile and check its route assignments.
-- If you want a simple starting point, use a preset or local AutoEQ import instead of building a curve manually.
-
-[Back to Index](#index)
-
----
-
-## Audio Profiles - Overview And Routing
-
-Audio Profiles are named listening profiles that can apply automatically based on the active Windows output route.
-
-### How to use it
+### Display options
 
 1. Open `Settings`.
-2. Click `Audio Profiles`.
-3. Select or create a profile.
-4. Adjust the processing tabs you want to use.
-5. Click `Refresh Route` to read the current Windows output.
-6. Click `Assign Current Route` to bind the profile to that route.
-7. Optionally mark another profile as the default fallback.
-8. Save the profile.
-
-### Notes
-
-- Desktop route classification now separates speaker, wired/headset, generic Bluetooth, named Bluetooth devices, HDMI/display audio, and USB-style external outputs using Windows device metadata and heuristics.
-- Matching order is:
-  1. exact Bluetooth route match
-  2. generic Bluetooth match
-  3. wired/headset match
-  4. speaker match
-  5. selected active profile
-  6. default profile
-  7. first enabled profile
-- The profile editor is split into focused areas so you can edit the current profile directly instead of recreating it.
-
-### If something is wrong
-
-- If the wrong profile keeps applying, remove the incorrect route assignment and save again.
-- If Bluetooth route matching is too broad, use a specific Bluetooth name assignment instead of generic Bluetooth.
-- If a profile sounds right but does not persist, confirm you clicked `Save Profile` after testing.
-
-[Back to Index](#index)
-
----
-
-## Audio Profiles - Parametric EQ
-
-EQ changes tonal balance by boosting or cutting specific frequency bands.
-
-### How to use it
-
-1. Open `Settings > Audio Profiles`.
-2. Select the profile you want to edit.
-3. Open the EQ section.
-4. Adjust the gain slider for each band you want to change.
-5. Leave bands you do not need at `0.0 dB`.
-6. Use `Preamp / Output Trim` if the overall profile needs more or less level.
-7. Use `Reset EQ` if you want to return the EQ section to flat.
-
-### Notes
-
-- Desktop currently exposes a 10-band EQ layout for the guarded DSP engine.
-- Small changes are usually better than extreme changes.
-- If you apply several positive boosts, lower preamp or enable limiter protection to avoid clipping.
-
-### If something is wrong
-
-- If the sound becomes harsh or distorted, reduce high-frequency boosts and lower preamp.
-- If the sound becomes muddy, reduce heavy low-mid boosts before adding more treble.
-
-[Back to Index](#index)
-
----
-
-## Audio Profiles - Dynamic EQ
-
-Dynamic EQ changes how much a band is boosted or cut only when the signal in that range becomes strong enough.
-
-### How to use it
-
-1. Open `Settings > Audio Profiles`.
-2. Select a band you want to make dynamic.
-3. Turn on `Dynamic`.
-4. Adjust `Threshold`.
-5. Adjust `Ratio`.
-6. Play familiar music and compare with `A/B Compare`.
-
-### Notes
-
-- Dynamic EQ is useful when you want a band to react only on louder content.
-- Threshold controls when the dynamic action starts.
-- Ratio controls how strongly the dynamic action responds after the threshold is crossed.
-- Desktop now shows threshold and ratio in separate full-width rows so they are easier to adjust accurately.
-
-### If something is wrong
-
-- If you hear no change, lower the threshold so the band reacts more often.
-- If the effect feels too aggressive, reduce the ratio.
-
-[Back to Index](#index)
-
----
-
-## Audio Profiles - Gate And Compressor
-
-Gate and compressor control dynamics rather than tone.
-
-### How to use it
-
-1. Open `Settings > Audio Profiles`.
-2. Open the Dynamics section.
-3. Enable the gate only if you need to suppress low-level noise or hiss.
-4. Enable the compressor if you want loud sections tamed and quieter sections more consistent.
-5. Adjust the controls while music is playing.
-6. Compare with `A/B Compare`.
-
-### Notes
-
-- Gate is usually a specialist tool. Most users will leave it off.
-- Compressor is more broadly useful for leveling playback between tracks or listening late at night.
-- Strong compression can reduce impact and openness if overused.
-
-### If something is wrong
-
-- If playback sounds flattened or lifeless, reduce compression.
-- If quiet detail disappears, the gate may be set too aggressively.
-
-[Back to Index](#index)
-
----
-
-## Audio Profiles - Exciter Width And Crossfeed
-
-These tools shape presence and stereo presentation.
-
-### How to use it
-
-1. Open `Settings > Audio Profiles`.
-2. Open the shaping section.
-3. Increase `Exciter` slightly if you want more perceived sparkle or edge.
-4. Adjust `Stereo Width` if you want a wider or narrower presentation.
-5. Use `Crossfeed` mainly for headphone listening if hard left/right separation feels unnatural.
-6. Compare with `A/B Compare`.
-
-### Notes
-
-- Small adjustments usually work better than extreme settings.
-- Width and crossfeed affect how the stereo field feels, not just frequency balance.
-- Crossfeed is often most useful with older hard-panned recordings on headphones.
-
-### If something is wrong
-
-- If the sound becomes fatiguing, reduce exciter first.
-- If the stereo image becomes vague, reduce width or crossfeed.
-
-[Back to Index](#index)
-
----
-
-## Audio Profiles - Convolution Reverb
-
-Desktop supports a guarded reverb stage with wet mix and optional impulse-response file selection.
-
-### How to use it
-
-1. Open `Settings > Audio Profiles`.
-2. Select the profile you want to edit.
-3. Open the reverb section.
-4. Enable reverb.
-5. Adjust `Wet Mix`.
-6. Optionally choose an impulse-response file.
-7. If you do not select a file, use the built-in small-room fallback.
-8. Compare the result with `A/B Compare`.
-
-### Notes
-
-- Reverb is easy to overdo. Start small.
-- The built-in fallback is intended as a quick test path when you do not yet have your own IR files.
-- Desktop does not implement room-measurement capture or auto-generated room correction at this stage.
-
-### If something is wrong
-
-- If the result feels washed out, lower wet mix.
-- If selecting a file has no effect, confirm the profile is active and `NAudio DSP` is the selected playback engine.
-
-[Back to Index](#index)
-
----
-
-## Audio Profiles - Presets And AutoEQ
-
-Desktop supports built-in presets, local AutoEQ text import, and local AutoEQ repository browsing.
-
-### How to use it
-
-1. Open `Settings > Audio Profiles`.
-2. Use a built-in preset if you want a quick starting shape.
-3. Use `Import AutoEQ` if you already have an AutoEQ-style file.
-4. Use `Choose Folder` in the local AutoEQ repository area if you want to browse many local preset files.
-5. Filter the list if the folder contains many presets.
-6. Import the selected preset into a new profile.
-7. Fine-tune it and save.
-
-### Notes
-
-- Built-in starting shapes include options such as `Flat`, `Bass Lift`, `Vocal Focus`, `Late Night`, `Bright Detail`, and `Warm Speakers`.
-- AutoEQ import maps the file onto desktop's 10-band EQ layout and imports preamp when present.
-- Desktop supports local repository browsing only. Online repository browsing is not part of the current parity target.
-
-### If something is wrong
-
-- If an imported preset sounds extreme, reduce preamp and compare against flat.
-- If the file does not import cleanly, try a standard AutoEQ text export or a simpler Equalizer APO-style file.
-
-[Back to Index](#index)
-
----
-
-## Offline Mode
-
-Offline Mode switches library browsing to local downloaded music instead of the live server library.
-
-### How to use it
+2. Tap `Display`.
+3. Under `Home chips`, select the shortcut chips you want to see on Home.
+4. Under `Downloads chips`, select the filters you want to see in `Library` > `Downloads`.
+5. Under `AI Tag categories`, choose whether `Genre`, `Language`, and `Mood` appear inside the AI Tags submenu.
+6. Leave only the chips you use. For example, keep only `Playlists` under Downloads if you only want downloaded playlists visible there.
+
+At least one chip stays enabled in each group so Home, Downloads, and AI Tags remain usable.
+
+### Download protection
 
 1. Open `Settings`.
-2. Click `Offline & Downloads`.
-3. Turn `Offline Mode` on.
-4. Open `Library`.
-5. Use the Downloads-focused offline library.
-6. Turn `Offline Mode` off when you want to browse the live server again.
+2. Tap `Offline & Downloads`.
+3. Find `Downloads`.
+4. Choose `Wi-Fi only` if you do not want album or playlist downloads to use phone data.
+5. Choose `Wi-Fi + phone data` only if you are comfortable using mobile data for downloads.
+6. Review the recommended storage limit.
+7. Change `Download storage limit in MB` if you want Cirque to allow more or less download storage.
+8. Tap `Use recommended` if you want Cirque to return to its calculated default.
 
-### Notes
-
-- Offline Mode is saved across restart on desktop.
-- It does not move files. It changes which library surface Cirque shows.
-- Home may show an offline state when Offline Mode is active.
-
-### If something is wrong
-
-- If only Downloads appears and you expected the live server, turn Offline Mode off.
-- If a downloaded album is missing offline, confirm the download actually completed first.
-
-[Back to Index](#index)
-
----
+Cirque calculates the default from storage currently available to the app. The default is deliberately conservative so downloads do not unexpectedly fill the phone.
 
 ## Home
 
-Home is the main landing screen for shelves, quick actions, recently played, and optional Pulse recap entry points.
+Home is the quick browsing screen. It loads shelves that are useful for starting playback quickly.
 
 ### How to use it
 
 1. Open `Home`.
-2. Use `Quick Actions` to jump to `Library`, `Search`, `Offline Downloads`, or `Smart Mix Builder`.
-3. Open items directly by clicking their cards.
-4. Drag or click-scroll horizontal shelves with the mouse.
-5. Use `Recently Played` to resume or reopen recent listening.
-6. Use the `Refresh` button to reload the shelves.
+2. Wait for the loading indicator to finish.
+3. Confirm the status reads `Connected: <profile>`, for example `Connected: Tailscale/VPN`.
+4. Swipe down from the top of Home whenever you want to reload the Home shelves without leaving Home.
+5. Browse `Recently Added`.
+6. Browse `Random Albums`.
+7. Browse `A-Z Albums`.
+8. Tap an album tile to open Album Detail.
+9. Use the `Library` chip for structured browsing.
+10. Use the `Offline Downloads` chip to go straight to albums and playlists available for offline playback.
+11. Use the `Search` chip to find a specific artist, album, or track.
 
-### Notes
+### Note
 
-- Home shelves are horizontal and intentionally hide visible scroll bars for a cleaner desktop presentation.
-- Mouse wheel input is reserved for vertical page scrolling. Horizontal shelf movement uses click-drag or direct horizontal interactions.
-- Artwork is cached locally for faster shelf loading.
-- The right-hand context panel was removed; item cards now open their actual detail screens directly.
-
-### If something is wrong
-
-- If shelves do not load, test the active saved connection in `Settings > Connection`.
-- If items click but nothing opens, refresh Home and confirm the connection is still active.
-- If artwork is missing repeatedly, refresh or clear the artwork cache in Display settings.
-
-[Back to Index](#index)
-
----
+- Artwork appears when Navidrome provides cover art.
+- If artwork is missing, Cirque shows a letter placeholder.
+- Home does not show the raw server URL during normal connected state.
+- The Home shortcut chips wrap onto extra lines when the phone screen is too narrow.
+- When Offline Mode is on, Home shows an offline message instead of contacting the server.
 
 ## Library Albums
 
-Library Albums shows all albums available from the current live server library or from offline downloads when Offline Mode is enabled.
+Library Albums gives you a larger album browsing view than Home.
 
 ### How to use it
 
 1. Open `Library`.
-2. Click `Albums`.
-3. Switch between `Grid` and `List` if you want a different layout.
-4. Use the filter box to narrow the results.
-5. Click an album card to open the album detail page.
-6. Right-click the album for album actions.
+2. Tap `Albums`.
+3. Swipe down from the top of Library whenever you want to reload the current Library section.
+4. Choose a sort: `A-Z`, `Recently Added`, or `Random`.
+5. Choose `List` or `Grid`.
+6. Tap an album.
+7. On Album Detail, tap `Play Album` or choose a track.
 
-### Notes
+### Sort choices
 
-- Album cards are direct navigation targets now. You do not need a separate open button.
-- Favorite state is shown in relevant album surfaces when the album is already starred.
-- Album artwork is cached locally after first load.
+- `A-Z` sorts by album name.
+- `Recently Added` shows newer albums first.
+- `Random` asks Navidrome for a random selection.
 
-### If something is wrong
+### Layout choices
 
-- If the filter returns nothing, clear it and confirm albums exist in Navidrome.
-- If cards look stale, refresh the library or clear the artwork cache.
-
-[Back to Index](#index)
-
----
+- `List` shows compact rows.
+- `Grid` shows larger album tiles.
+- Albums remembers its own List/Grid setting after restarting the app.
+- Library chips wrap onto extra lines when needed, and the selected chip is highlighted instead of adding `Active` text.
 
 ## Library Artists
 
-Library Artists shows all artists from the active library.
+Library Artists lets you browse artists and open Artist Detail.
 
 ### How to use it
 
 1. Open `Library`.
-2. Click `Artists`.
-3. Switch between `Grid` and `List` if you prefer.
-4. Use the filter box to narrow the results.
-5. Click an artist card to open Artist detail.
-6. Use the artist page to browse albums, tracks, similar artists, or artist-based Smart Mix entry points.
+2. Tap `Artists`.
+3. Choose `List` or `Grid`.
+4. Tap an artist.
+5. Review albums by that artist.
+6. Tap an album to open Album Detail.
 
-### Notes
+### Note
 
-- Artist cards are direct navigation targets.
-- Artist detail includes the artist mix entry point.
-- Some artist metadata depends on Navidrome-side integrations such as Last.fm-backed content.
-
-### If something is wrong
-
-- If similar artists or about text are missing, confirm the server-side integration exists.
-- If no artists appear, test the connection and refresh the library.
-
-[Back to Index](#index)
-
----
+- Artists remembers its own List/Grid setting separately from Albums.
+- Artist Detail currently focuses on albums.
+- Artist top tracks are not built yet.
 
 ## Library Songs
 
-Library Songs shows tracks from the live library or offline library, depending on the current mode.
+Library Songs loads playable tracks from Navidrome so you can start listening without first choosing an album.
 
 ### How to use it
 
 1. Open `Library`.
-2. Click `Songs`.
-3. Use the filter box to narrow the song list.
-4. Click a song row or card to start playback or open the relevant context action path.
-5. Right-click a song for track actions such as favorite, playlist operations, download, or remove from playlist when applicable.
+2. Tap `Songs`.
+3. Choose `List` or `Grid`.
+4. Tap a song to start playback from the Songs queue.
+5. Use the mini-player for quick control.
+6. Open `Playing` for seek, shuffle, repeat, and queue controls.
 
-### Notes
+### Note
 
-- Song rows can use album artwork where available so songs do not feel visually empty.
-- Context actions differ slightly depending on whether the song is in a normal library surface, playlist surface, or downloads surface.
+- Songs uses a live server-provided song list.
+- Song title, artist, album, artwork, and duration appear when Navidrome provides them.
+- Songs remembers its own List/Grid setting separately from Albums, Artists, Playlists, and Favorites.
+- Next and previous follow the Songs queue after playback starts from this section.
+- Use the vertical three-dot song menu to add a song to a new or existing playlist.
 
-### If something is wrong
+### If songs do not appear
 
-- If a song plays but no metadata appears, check whether Navidrome itself has the track metadata.
-- If the wrong album art appears, clear artwork cache and reopen the list.
-
-[Back to Index](#index)
-
----
-
-## Library Genres
-
-Genres let you browse or mix music by genre, including optional local Genre Groups.
-
-### How to use it
-
-1. Open `Library`.
-2. Click `Genres`.
-3. Use the filter box to narrow the list.
-4. Click a genre to browse that genre.
-5. Use `Genre Mix` from the card or context menu to open Smart Mix with that genre prefilled.
-6. Open `Settings > Genre Groups` if you want to merge several raw genres into one display label.
-
-### Notes
-
-- Genre Groups are a Cirque-only presentation layer. They do not retag your source library.
-- Smart Mix expands a grouped genre back to all mapped raw genres when building the mix.
-
-### If something is wrong
-
-- If the raw genre list is empty in settings, use `Load Genres`.
-- If there are too many genres to scan manually, use the genre search box in `Genre Groups`.
-
-[Back to Index](#index)
-
----
-
-## Library AI Tags And My Tags
-
-AI Tags and My Tags are optional library sections backed by newer Navidrome builds. Cirque Desktop hides these chips entirely when the active server does not expose the corresponding feature.
-
-### How to use it
-
-1. Open Library.
-2. Click AI Tags or My Tags when those chips are visible.
-3. For AI Tags, open a category such as Genre, Language, or Mood first, then choose a tag.
-4. For My Tags, open a tag directly.
-5. Use Prev and Next for large tagged-song result sets.
-6. Review the range summary at the top of the page, for example Showing 101-200 of 512 songs for alternative.
-7. Use the Back action to step from songs back to the selected tag list or AI category list.
-
-### Notes
-
-- AI Tags and My Tags only appear when the connected server reports support for them.
-- Large tagged-song results are paged so the desktop app does not try to render every matching song at once.
-- If the server does not provide a true total for a paged section, Cirque shows a conservative range such as Showing 1-24 of 24+ albums rather than inventing an exact total.
-- Tagged-song rows support the same play, favorite, and add-to-playlist actions used in the main Songs section.
-
-### If something is wrong
-
-- If AI Tags or My Tags are missing, confirm the active Navidrome build actually supports those endpoints and that the feature is enabled server-side.
-- If the chip is visible but a tag list is empty, refresh the library and confirm the same tags appear in the server web client.
-- If the first page loads but paging looks stuck, confirm whether the summary range changes after clicking Next.
-
-[Back to Index](#index)
-
----
-## Library Folders
-
-Library Folders appears only when the active server exposes physical folder browsing. It lets you browse folder roots, step into subfolders one level at a time, play visible tracks from the current folder level, and download either the whole current folder branch or only selected child folders.
-
-### How to use it
-
-1. Open `Folders` when it is visible in the left navigation.
-2. Click `Open` on a folder row to step into that folder.
-3. Use `Back To Folder` to move up one level.
-4. Use `Play Visible`, `Shuffle Visible`, or `Add Visible` when the current level contains tracks.
-5. Use `Download ZIP` to save the current folder branch as one ZIP file.
-6. On folder-heavy levels such as an artist directory full of album folders, tick only the folders you want and use `Download Selected`.
-
-### Notes
-
-- Desktop currently mirrors the Android first-pass folder scope: Subsonic-only browsing, one level at a time, with no native-REST recursive queue actions yet.
-- The folder list can contain both subfolders and tracks in one mixed view.
-- `Download Selected` saves one ZIP per checked folder into the destination folder you choose.
-- `Download ZIP` saves the entire currently open folder branch, which may be much broader than one album if you are still at an artist or library level.
-- Unsupported servers hide `Folders` completely instead of showing a dead screen.
-
-### If something is wrong
-
-- If `Folders` is missing, confirm the connected Navidrome build actually supports physical folder browsing.
-- If `Open` does nothing, refresh the page and confirm the same folder opens in the server web client.
-- If you only want a few album folders, use the checkboxes and `Download Selected` instead of `Download ZIP`.
-- If a folder opens but no items appear, confirm the server has indexed content in that physical folder and that the current user can see it.
-
-[Back to Index](#index)
-
----
+1. Confirm Navidrome has tracks.
+2. Open `Settings`.
+3. Tap `Test Connection`.
+4. Retry Songs.
+5. If a row has limited metadata, check what Navidrome shows for that track.
 
 ## Library Playlists
 
-Playlists shows server playlists and lets you open, play, rename, download, sync, or delete them.
+Library Playlists loads your Navidrome playlists and opens a playlist detail screen with playable tracks.
 
 ### How to use it
 
 1. Open `Library`.
-2. Click `Playlists`.
-3. Click a playlist to open playlist detail.
-4. Use playlist actions such as:
-   - `Play`
-   - `Rename`
-   - `Download`
-   - `Enable Smart Sync`
-   - `Delete`
-5. Use track-level actions inside the playlist to play, favorite, add to playlist, or remove from the current playlist.
+2. Tap `Playlists`.
+3. Choose `List` or `Grid`.
+4. Tap a playlist.
+5. Tap `Play Playlist` to start from the first track, or tap a specific track.
+6. Open `Playing` to view and edit the queue created from that playlist.
 
-### Notes
+### Playlist Detail
 
-- Playlist track action buttons were aligned for consistent desktop layout.
-- Smart Sync for playlists focuses on queuing missing or failed tracks rather than acting as a full scheduled sync engine.
+- Playlist Detail shows the playlist track list.
+- The current playlist track is highlighted while it is playing.
+- The mini-player remains visible at the bottom of Playlist Detail.
+- Track durations appear when Navidrome provides them.
+- Playlists remembers its own List/Grid setting.
+- Use the vertical three-dot menu on a playlist track to add it to another playlist or remove it from the current playlist.
 
-### If something is wrong
+### If playlists do not appear
 
-- If rename or delete fails, confirm the server is reachable and the profile credentials are still valid.
-- If download fails for only some tracks, use the repair/retry tools in Downloads settings.
+1. Confirm playlists exist in Navidrome for the same user account.
+2. Open `Settings`.
+3. Tap `Test Connection`.
+4. Retry Playlists.
+5. If a playlist opens empty, check the playlist contents in Navidrome.
 
-[Back to Index](#index)
+## Library Favorites
 
----
-
-## Starring And Favorites
-
-Favorites is the combined starred content surface for albums, artists, and songs.
+Library Favorites loads starred artists, albums, and songs from Navidrome.
 
 ### How to use it
 
 1. Open `Library`.
-2. Click `Favorites`.
-3. Choose the area you want to view:
-   - `Albums`
-   - `Artists`
-   - `Songs`
-4. Choose `List` or `Grid` where available.
-5. Use the remove-from-favorites action to unstar items directly from the favorites surface.
+2. Tap `Favorites`.
+3. Choose `List` or `Grid`.
+4. Tap a favorite artist to open Artist Detail.
+5. Tap a favorite album to open Album Detail.
+6. Tap a favorite song to start playback from the favorite songs queue.
 
-### Notes
+### Note
 
-- Favorite state is shown on album detail and other relevant surfaces when an item is already starred.
-- Favorites Mix is available as a Smart Mix entry point.
+- Favorites reflects what is starred in Navidrome.
+- Favorites may contain a mix of artists, albums, and songs.
+- Favorites remembers its own List/Grid setting.
+- Next and previous follow the favorite songs queue after playback starts from a favorite song.
+- Favorite song rows include the vertical three-dot song menu for adding that song to a playlist.
 
-### If something is wrong
+### If favorites do not appear
 
-- If a star action has no visible effect, confirm the server is reachable and the profile is signed in.
-- If favorites counts look stale, refresh the library or reopen the page after the star change completes.
-
-[Back to Index](#index)
-
----
+1. Star an artist, album, or song in Navidrome.
+2. Return to Cirque.
+3. Open `Library`.
+4. Tap `Favorites`.
+5. Tap `Retry` if the screen is still empty.
 
 ## Library Downloads
 
-Library Downloads shows everything saved locally for offline listening.
+Library Downloads lists albums and playlists you have saved to this phone. It is the first-pass offline library for Cirque.
+
+### How to download music
+
+1. Connect to your Navidrome server.
+2. Download an album from an album three-dot menu, or download a playlist from a playlist three-dot menu.
+3. Keep Cirque open until the progress message says the download completed.
+4. Read the completion message if you want the exact destination folder.
+
+### How to play offline
+
+1. Open `Library`.
+2. Tap `Downloads`.
+3. Choose `All`, `Albums`, `Artists`, `Songs`, or `Playlists`.
+4. Read the status line. It shows the app-private storage location when downloaded items are present.
+5. Tap a downloaded album or playlist.
+6. Cirque builds a queue from the local files and starts playback.
+7. To confirm offline playback, disconnect from the server network or enable airplane mode after the download has completed, then play from `Library` > `Downloads`.
+
+From Home, tap `Offline Downloads` to open this same page directly.
+
+You can also turn on `Settings` > `Offline Mode` > `Offline Downloads`. With Offline Mode on, tapping the main `Library` tab opens Downloads directly.
+
+### How to remove downloads
+
+1. Open `Library`.
+2. Tap `Downloads`.
+3. Find the downloaded album or playlist.
+4. Tap `Remove`.
+5. Cirque deletes the local files for that downloaded item.
+
+### Note
+
+- Downloads are stored under Cirque's app-private Music downloads folder, normally `Android/data/com.cirque.music/files/Music/Cirque Downloads`.
+- Android removes app-private downloads if Cirque is uninstalled.
+- Removing a download does not delete the album, playlist, or track from Navidrome.
+- Downloaded playback uses local file URLs, so the server is not needed after the download is complete.
+- Downloads is offline-only. Its filters never load the live Navidrome library.
+- Albums and Playlists show downloaded collections.
+- Artists is built from the artist metadata on downloaded tracks.
+- Songs shows the downloaded tracks themselves.
+- If a downloaded track has no artist metadata, it may not appear under Artists.
+- Tap `Show full Library` when you want to leave Downloads and return to the live Library sections. This button is hidden while Offline Mode is on; turn Offline Mode off in Settings first.
+- Swipe down from the top of Downloads to rescan the local download list.
+
+### If downloads do not appear or play
+
+1. Confirm the original download finished successfully.
+2. Return to `Library`.
+3. Tap `Downloads`.
+4. Tap `Retry` if the list is empty.
+5. If a downloaded item still does not play offline, remove it and download it again while connected to the server.
+
+## Skip / Dislike Songs
+
+Skip / Dislike Songs is a server-specific feature supported by navidrome-experimental and Cirque. Standard Navidrome does not expose this feature, so Cirque hides Skip / Unskip actions unless the connected server confirms support. When available, it lets you mark individual songs so Cirque avoids auto-playing them while still allowing you to play them deliberately when you choose.
+
+### How to use it
+
+1. Open a song's three-dot menu from `Library`, `Search`, `Album Detail`, `Artist Detail`, `Playlist Detail`, or another song list.
+2. Tap `Skip song` to flag that song on the server for your account.
+3. The song row is greyed out and shows a small `Skipped` chip so it is obvious that the song is currently skipped.
+4. Tap the song directly if you still want to hear it on purpose.
+5. Open the same menu later and tap `Unskip song` to restore normal auto-play behaviour.
+
+### What Cirque does with skipped songs
+
+- Cirque filters skipped songs out when it builds a fresh queue.
+- If you explicitly tap a skipped song to start playback, Cirque still lets that one track play.
+- Cirque re-checks skip state again when playback advances, so a song you skip after it was already queued can still be bypassed before it starts.
+- Skip is per-user, not global. Another user can keep a different skip list on the same server.
+
+### Important note
+
+This is not a standard Subsonic or OpenSubsonic feature. It only works against server builds that implement the navidrome-experimental `skip` and `unskip` endpoints. Generic Subsonic clients will usually ignore it.
+
+### If it does not work
+
+1. If Skip song is missing from the song menu, the connected server has not confirmed support for this fork-specific feature. Standard Navidrome hides this action.
+2. If another client ignores skipped songs, that client probably has not implemented this fork-specific feature yet.
+3. If you want to hear a skipped song anyway, tap it directly. Skip blocks auto-play, not deliberate manual play.
+
+## Library AI Tags And My Tags
+
+Library AI Tags and My Tags appear only when the connected server supports the relevant Cirque-compatible tag endpoints. Standard Navidrome does not expose these endpoints, so Cirque hides these sections completely on standard servers.
 
 ### How to use it
 
 1. Open `Library`.
-2. Click `Downloads`.
-3. Use the filter chips to narrow by status or type.
-4. Switch between `List` and `Grid` where supported.
-5. Open downloaded items directly from the list.
-6. Use repair actions if downloads are incomplete or missing.
+2. Tap `AI Tags` or `My Tags` if either section is visible.
+3. Use `Filter current section` to narrow the visible tag list.
+4. Tap a tag to see songs carrying that exact tag.
+5. Tap a song to play from the visible tagged-song list.
+6. Tap `Back to Tags` to return to the tag list.
+7. Pull down to refresh the current tag view.
 
 ### Notes
 
-- Downloaded music can be played locally without reaching the server.
-- Desktop tracks download progress with byte-based progress when the server provides size information.
-- If a file goes missing from disk but the manifest entry still exists, repair tools can recover or clean it up.
+- AI Tags are read from the fork-specific Subsonic AI tag endpoints used by the AI auto-tagging workflow. Cirque splits AI Tags into Genre, Language, and Mood by the server tag prefixes `genre:`, `language:`, and `mood:`.
+- My Tags are read from the fork-specific Subsonic My Tags endpoints and show tags manually added by the current user in navidrome-experimental.
+- Cirque probes the server before showing each tag section. If the matching endpoint is missing or returns an error, that section is hidden.
+- The current Android view lists tag names and lets you browse the songs behind each tag. Prefixes are hidden in the UI, so `mood:Chill` appears as `Chill` under Mood. Tag entries use the same deterministic gradient artwork style as Library Genres, with the tag name shown inside the gradient tile so the list is easier to scan visually. It does not yet show per-tag counts because the current Subsonic tag endpoints return names, not counts.
+- AI Tags and My Tags are separate on the server. A tag can exist in one section without appearing in the other.
 
-### If something is wrong
+### If AI Tags or My Tags is missing
 
-- If Downloads is empty, you need to download something first.
-- If an item is marked complete but the file is gone, use `Retry Missing Files` or `Remove Orphan Entries`.
+1. Confirm you are connected to a server build that includes the AI tag Subsonic endpoints.
+2. Confirm the current user has AI tags on the server.
+3. Pull down to refresh Library after switching connection profiles or server builds.
+4. If you are using standard Navidrome, this is expected: AI Tags and My Tags remain hidden.
+## Library Podcasts
 
-[Back to Index](#index)
+Library Podcasts appears only when the connected server supports the Subsonic podcast extension. If the server does not support it, Cirque hides the Podcasts section completely.
 
----
+### How to use it
+
+1. Open `Library`.
+2. Tap `Podcasts` if it is visible.
+3. Tap a podcast channel to open its episodes.
+4. Tap an episode to start playback.
+5. Use the episode three-dot menu when you want more actions.
+6. Pull down to refresh the channel or podcast list.
+
+### Episode actions
+
+- `Download to phone` saves the episode into Cirque's normal app-private offline storage on this device.
+- `Download episode on server` sends the server's podcast-download request. This is a server-side cache/download action, not the phone download itself.
+- `Add to playlist` appears when the server reports that the episode is already downloaded and usable as a normal playable item.
+
+### Episode status lines
+
+- `Server: Not downloaded yet` means the server knows about the episode but has not downloaded or cached it yet.
+- `Server: Downloading` means the server reports that its own podcast download is in progress.
+- `Server: Downloaded` means the server reports the episode as downloaded and ready.
+- `Server: Stream only / not downloaded` means the server is exposing it as streamable content without a completed downloaded cache entry.
+- `Downloading to phone` and `Downloaded to phone` refer to Cirque's local offline copy on your device, separate from the server state.
+
+### Notes
+
+- Cirque briefly auto-refreshes the current podcast channel after you request a server-side download so the row status can update without leaving and re-entering the screen.
+- Some custom Navidrome podcast builds return incomplete bulk podcast payloads. Cirque uses fallback loading so an individual channel may still work even if the full podcast response is incomplete.
+- Podcast playback uses the same normal playback path as music playback. There is no separate podcast player.
+
+### If Podcasts is missing or not updating
+
+1. Confirm the connected server actually supports the podcast extension.
+2. Pull down to refresh the Podcasts view.
+3. If you requested `Download episode on server`, give the server a moment to update its own state and then refresh again.
+4. If episode rows look incomplete, confirm the channel and episode metadata are visible on the server side.
+
+## Library Folders
+
+Library Folders appears only when the connected server supports physical folder browsing. If the server does not support it, Cirque hides the Folders section completely.
+
+### How to use it
+
+1. Open `Library`.
+2. Tap `Folders` if it is visible.
+3. Tap a folder root to open it.
+4. Tap a subfolder to go deeper.
+5. Tap a track to start playback from the visible folder level.
+6. Pull down to refresh the current folder view.
+
+### Notes
+
+- The current Android implementation is intentionally one level at a time.
+- Folder rows can contain both subfolders and tracks.
+- Track playback works like normal music playback once the track is visible in the current folder.
+- Recursive whole-tree actions such as full-tree `Play All`, full-tree `Shuffle`, and `Add entire folder tree to playlist` are not built yet.
+
+### If Folders is missing or empty
+
+1. Confirm the server build actually supports physical folder browsing.
+2. Confirm the indexed music really exists in that server folder path.
+3. Confirm the current user has permission to see that content.
+4. Pull down to refresh the current folder view.
 
 ## Search
 
-Search finds artists, albums, and songs across the current server library.
+Search finds artists, albums, and tracks.
 
 ### How to use it
 
 1. Open `Search`.
-2. Enter a search term.
-3. Review grouped results for artists, albums, and songs.
-4. Click a result to open it or start playback, depending on the item type and action.
+2. Type an artist, album, or track name.
+3. Wait for results.
+4. Read results in this order: Artists, Albums, Tracks.
+5. Tap an artist to open Artist Detail.
+6. Tap an album to open Album Detail.
+7. Tap `Play` on a track to start playback from the Tracks results.
+8. Use the clear icon in the search box to remove the current text.
+9. When the search box is empty, tap a recent search to run it again.
+10. Tap `Clear` beside Recent Searches to remove the recent search list.
+11. Swipe down from the top of Search to rerun the current search without changing the text.
 
-### Notes
+### Note
 
-- Search results use a clear information hierarchy: artwork, main title, secondary metadata, and cleaner spacing.
-- Search uses the active connection profile and current server library.
+- Recent searches are saved only after a search returns results.
+- Starting a track from Search creates a queue from the Tracks results.
+- Next and previous follow the Tracks results queue after playback starts.
+- Search track rows include the vertical three-dot song menu for adding that song to a playlist.
 
-### If something is wrong
+### If search has no results
 
-- If all searches return nothing, confirm the connection is active and the server library contains the expected content.
-- If some artwork is missing in results, refresh or clear artwork cache.
-
-[Back to Index](#index)
-
----
+- Try an exact name from Navidrome.
+- Confirm the saved connection works in Settings.
+- Confirm the phone can reach the server.
 
 ## Album Detail And Starting Playback
 
-Album detail is the main launch point for album playback, downloads, favorites, playlist actions, and smart sync.
+Album Detail shows the tracks for one album and starts album playback.
 
 ### How to use it
 
-1. Open any album from Home, Search, Library, Favorites, or another surface.
-2. Review artwork, artist, year, and track list.
-3. Click `Play Album` to start the full album.
-4. Use album actions such as:
-   - `Favorite Album`
-   - `Add Album To Playlist`
-   - `Download Album`
-   - `Enable Smart Sync`
-5. Use track-level actions for favorite, add to playlist, and remove from playlist when applicable.
+1. Open an album from Home, Library, Artist Detail, or Search.
+2. Tap `Play Album` to start at track one.
+3. Tap a specific track row to start at that track.
+4. Watch the mini-player appear at the bottom of the screen.
+5. Open `Playing` for full controls and queue editing.
+6. Use the vertical three-dot menu on a track row to add that track to a playlist.
+7. Use the vertical three-dot menu near the album controls to add the full album to a playlist.
+8. Use the album menu to download the full album to Cirque's app-private Music downloads.
 
-### Notes
+### Note
 
-- Album playback now queues the full album instead of playing only the first track.
-- Favorite state is shown on the album page if the album is already starred.
-- Clicking the album itself opens album detail directly; the old side panel workflow was removed.
+- If you start from a middle track, Cirque still builds the full album queue.
+- The current track is highlighted.
+- Track numbers and durations appear when the server provides them.
 
-### If something is wrong
+### Add a song to a playlist
 
-- If only one track plays, check whether the queue was populated correctly and confirm the track list exists on the album page.
-- If track streaming errors mention server-side file paths or unsupported responses, confirm the Navidrome server can stream the file through its own web interface too.
+1. Find a song in Album Detail, Playlist Detail, Library Songs, Library Favorites, or Search Tracks.
+2. Tap the vertical three-dot menu on the song row.
+3. Tap `Add to playlist`.
+4. To create a new playlist, enter a new playlist name and tap `Create Playlist`.
+5. To use an existing playlist, find it in the Existing playlists list and tap `Add`.
+6. Read the success or error message.
 
-[Back to Index](#index)
+The existing playlist option appends the selected song to the playlist on Navidrome.
 
----
+### Add an album to a playlist
+
+1. Find an album on Home, Library Albums, Artist Detail, Search Albums, or Album Detail.
+2. Tap the vertical three-dot menu on the album tile, album row, or Album Detail header.
+3. Tap `Add album to playlist`.
+4. To create a new playlist from the album, enter a new playlist name and tap `Create Playlist from Album`.
+5. To add the album to an existing playlist, find the playlist in the Existing playlists list and tap `Add`.
+6. Read the success or error message.
+
+Cirque adds the album tracks in album order. The existing playlist option appends those tracks after the playlist's current tracks.
+
+### Download an album
+
+1. Find an album on Home, Library Albums, Artist Detail, Search Albums, or Album Detail.
+2. Tap the vertical three-dot menu on the album tile, album row, or Album Detail header.
+3. Tap `Download album`.
+4. Confirm the number of tracks shown.
+5. Tap `Download`.
+6. Wait for the progress and completion message.
+
+Album files are saved under Cirque's app-private Music downloads on the phone. Android does not need a broad storage permission for this location. After the download completes, open `Library` > `Downloads` to play the album offline or remove the local files.
+
+### Download a playlist
+
+1. Open `Library`.
+2. Tap `Playlists`.
+3. Tap the vertical three-dot menu on a playlist row or grid item, or open Playlist Detail and use the playlist menu near the title.
+4. Tap `Download playlist`.
+5. Confirm the number of tracks shown.
+6. Tap `Download`.
+7. Wait for the progress and completion message.
+
+Playlist files are saved under Cirque's app-private Music downloads on the phone. After the download completes, open `Library` > `Downloads` to play the playlist offline or remove the local files.
+
+### Remove a track from a playlist
+
+1. Open `Library`.
+2. Tap `Playlists`.
+3. Open the playlist you want to edit.
+4. Tap the vertical three-dot menu on the track row.
+5. Tap `Remove from playlist`.
+6. Confirm `Remove`.
+7. Wait for the playlist to reload.
+
+Cirque removes the selected occurrence of the track. If the same song appears more than once in the playlist, only the selected row is removed.
 
 ## Mini-Player
 
-The mini-player is the persistent compact playback bar.
+The mini-player is the compact control bar at the bottom of the app.
 
 ### How to use it
 
-1. Start playback.
-2. Use the mini-player controls for play, pause, next, previous, seek, and open-now-playing.
-3. Click the resume/play control to continue playback from pause.
+1. Tap play/pause to pause or resume.
+2. Tap stop to stop playback and clear the active queue.
+3. Tap artwork or track text to open Playing.
+4. Swipe right for next track.
+5. Swipe left for previous track.
 
-### Notes
+### Note
 
-- Resume behavior was fixed so the Home resume action and mini-player transport use the actual playback state correctly.
-- The mini-player stays available while you move between screens.
-
-### If something is wrong
-
-- If the mini-player shows a track but playback does not resume, reopen the queue and confirm the current item is still present.
-- If metadata updates lag during heavy crossfade transitions, audio is usually still correct even if the Windows media overlay trails briefly.
-
-[Back to Index](#index)
-
----
+- The mini-player shows artwork, title, subtitle, loading state, and progress when available.
+- It avoids showing raw server URLs in normal connected state.
 
 ## Playing Screen
 
-Playing is the full-screen playback surface for transport, queue context, and active track details.
+Playing is the full playback control screen.
 
 ### How to use it
 
-1. Start playback.
-2. Open `Now Playing`.
-3. Use the full transport controls.
-4. Review current track, album, artist, artwork, and queue controls.
-5. Use favorite, queue, and navigation actions from the playing context.
-
-### Notes
-
-- The Playing screen is the main place to review the active queue position and playback state.
-- Crossfade and SMTC behavior are described separately in the playback sections below.
-
-### If something is wrong
-
-- If the Playing screen looks out of sync with the queue, reopen the queue after the current transition completes.
-- If the progress bar seems momentarily wrong during crossfade, that is the known SMTC progress limitation rather than an audio failure.
-
-[Back to Index](#index)
-
----
-
-## Queue Shuffle And Repeat
-
-Queue controls let you inspect, reorder, and continue the current listening session.
-
-### How to use it
-
-1. Start playback from an album, playlist, song, favorite, or Smart Mix.
-2. Open `Now Playing`.
-3. Open the queue.
-4. Reorder or inspect items as needed.
-5. Toggle `Shuffle` or `Repeat`.
-6. Continue playback from the queue.
-
-### Notes
-
-- Queue state is persisted locally and restored on restart when the app closes normally.
-- Playback actions from albums, playlists, and Smart Mixes feed into the same queue system.
-
-### If something is wrong
-
-- If the queue disappears after a crash or forced close, the last persisted save may have been skipped.
-- If shuffle or repeat looks wrong, toggle it off and on once to confirm the visible state matches the playback state.
-
-[Back to Index](#index)
-
----
-
-## Streaming Quality
-
-Streaming mode controls what Cirque asks the server to send.
-
-### How to use it
-
-1. Open `Settings`.
-2. Click `Playback`.
-3. Choose either:
-   - `Original`
-   - `Transcode MP3`
-4. Test playback again on the same track if you are troubleshooting.
-
-### Notes
-
-- `Original` is the default and usually the best choice when your server and network are healthy.
-- `Transcode MP3` is useful when the original format fails or the network is weaker.
-- Desktop crossfade uses two overlapping streams with equal-power fades.
-- Manual skip behavior can remain instant or use fade-in, depending on the playback setting.
-
-### If something is wrong
-
-- If some formats fail in `Original`, switch to `Transcode MP3` and test again.
-- If crossfade sounds wrong after seeking manually, remember that manual seek cancels any in-progress fade state and returns playback to normal.
-
-[Back to Index](#index)
-
----
-
-## Background Playback And System Controls
-
-Cirque Desktop integrates with Windows System Media Transport Controls.
-
-### How to use it
-
-1. Start playback in Cirque.
-2. Use your keyboard media keys, lock screen controls, taskbar thumbnail controls, or Windows media overlay.
-3. Confirm those controls affect Cirque playback even when the window is not focused.
-
-### Notes
-
-- Windows media keys, taskbar thumbnail controls, and lock screen media integration are supported.
-- The Windows overlay can show track title, artist, album, and artwork.
-- `Windows MediaPlayer` remains the recommended desktop default because its Windows integration is the most stable overall.
-
-### If something is wrong
-
-- If media keys do not affect Cirque, another media app may currently own the active Windows media session.
-- If artwork is missing from the overlay, confirm the server actually provided artwork for the track.
-
-[Back to Index](#index)
-
----
-
-## Listening History Sync
-
-Cirque Desktop updates Navidrome listening history during normal playback and also survives offline sessions.
-
-### How to use it
-
-1. Play a track normally.
-2. Let it pass the listening threshold.
-3. Keep using Cirque normally.
-4. Reconnect later if you listened offline or the server was unavailable.
-
-### Notes
-
-- Cirque sends a `Now Playing` update when a track starts.
-- It queues a listening-history submission after the track passes roughly half its duration.
-- Failed or offline scrobbles are stored locally and retried later.
-- Desktop now tags normal music scrobbles with `nd_source=windows_desktop` when the server build understands that optional field.
-- Remote podcast episode playback also includes the same `nd_source=windows_desktop` hint, while local/offline files do not.
-- Saved queue and resume state preserve the playback source so restored playback can still scrobble with the correct source later.
-- This is local device queueing for Navidrome listening history, not external Last.fm or ListenBrainz integration.
-
-### If something is wrong
-
-- If Navidrome `Recently Played` is missing tracks, check diagnostics for scrobble queue or flush failures.
-- If you changed profiles or servers before pending history flushed, the old pending entries may not be accepted by the new active server.
-
-[Back to Index](#index)
-
----
-
-## Bluetooth And Windows Audio Outputs
-
-Desktop audio routing depends on Windows output devices rather than a mobile Bluetooth stack.
-
-### How to use it
-
-1. Connect or switch the Windows output you want to use.
-2. Open `Settings > Audio Profiles`.
-3. Click `Refresh Route`.
-4. Review the detected route.
-5. Assign it to a profile if needed.
-
-### Notes
-
-- Desktop route detection now uses Windows output metadata and heuristics to classify Bluetooth, USB DAC or interface devices, HDMI/display outputs, wired outputs, and speakers.
-- Windows itself still controls the underlying codec, buffer path, and output selection.
-
-### If something is wrong
-
-- If a device is classified too broadly, assign a specific route or Bluetooth name instead of relying on the generic type.
-- If switching outputs does not change the assigned profile immediately, refresh the route manually once and save the corrected assignment.
-
-[Back to Index](#index)
-
----
-
-## Smart Mixes And Playlists
-
-Smart Mixes build instant playable mixes from your library rules, and can also save the result as a server playlist.
-
-### How to use it
-
-1. Open one of the Smart Mix entry points:
-   - `Home > Smart Mix Builder`
-   - `Library > Genres > Genre Mix`
-   - `Artist Detail > Artist Mix`
-   - `Library > Favorites > Favorites Mix`
-2. Choose mix size such as `25`, `50`, or `100`.
-3. Add genre, artist, favorites, recently-added, or avoid-repeats rules as needed.
-4. Choose:
-   - `Play Now`
-   - `Add To Queue`
-   - `Save As Playlist`
-
-### Notes
-
-- All Smart Mix entry points feed into the same builder with the relevant filters prefilled.
-- Genre Groups automatically expand back to the mapped raw genres when used inside a mix.
-- Duplicates are removed automatically where possible.
-
-### If something is wrong
-
-- If a mix seems empty, confirm the chosen filters actually match content on the current server.
-- If saving the mix as a playlist fails, confirm the server is reachable and the profile credentials are valid.
-
-[Back to Index](#index)
-
----
+1. Open `Playing` from the bottom navigation, or tap the mini-player artwork/text.
+2. Use play/pause to pause or resume.
+3. Use stop to stop playback and clear the active queue.
+4. Use previous and next to move through the queue.
+5. Drag the seek slider to move within the current track.
+6. Use elapsed and remaining time to understand track position.
+7. Swipe right for next track.
+8. Swipe left for previous track.
+9. Scroll to `Up Next` to work with the queue.
+
+### Note
+
+- Stop clears the current queue.
+- Previous and next follow the current queue, shuffle, and repeat settings.
+- Album, playlist, search track-result, Songs, and Favorites playback build queues.
+- Song row menus can add one song to a new or existing playlist without replacing the current queue.
+- Album menus can add a full album to a new or existing playlist without replacing the current queue.
+- Album and playlist menus can download their tracks to Cirque's app-private Music downloads.
+- Playlist track menus can remove the selected track from the current playlist.
+- On Android TV, Playing includes a `Dark Screen` button that blanks the TV while music continues. Press any remote button or click/tap the screen to return to the normal Playing view.
+
+## Queue, Shuffle, And Repeat
+
+The `Up Next` queue appears on the Playing screen.
+
+### Queue editing
+
+1. Start an album or playlist.
+2. Open `Playing`.
+3. Scroll to `Up Next`.
+4. Tap a queue item to jump to it.
+5. Tap `Up` to move an item earlier.
+6. Tap `Down` to move an item later.
+7. Tap `Remove` to remove an item.
+8. Type a playlist name under `Save Queue`.
+9. Tap `Save Queue as Playlist` to save the current queue back to Navidrome.
+
+If you remove the only remaining item, playback stops and the queue is cleared.
+
+### Save queue as playlist
+
+1. Start playback from an album, playlist, search result, Songs, or Favorites.
+2. Open `Playing`.
+3. Scroll to `Save Queue`.
+4. Enter a playlist name.
+5. Tap `Save Queue as Playlist`.
+6. Wait for the success or error message.
+
+The saved playlist is created on the connected Navidrome server for the current account.
+
+### Shuffle
+
+1. Open `Playing`.
+2. Tap `Shuffle Off`.
+3. Confirm it changes to `Shuffle On`.
+4. Tap again to turn shuffle off.
+
+### Repeat
+
+1. Open `Playing`.
+2. Tap `Repeat Off`.
+3. Tap again for `Repeat All`.
+4. Tap again for `Repeat One`.
+5. Tap again to return to `Repeat Off`.
+
+### Queue restore
+
+Cirque saves queue items, current index, approximate position, shuffle, and repeat. If playback is recreated, Cirque restores the queue. Position restore is approximate because it is saved periodically.
 
 ## Download Network And Storage Settings
 
-Offline and Downloads controls how Cirque Desktop downloads music and how much local storage it may use.
+Cirque can protect against accidental mobile-data downloads and excessive local storage use.
 
-### How to use it
+### Network rule
 
-1. Open `Settings`.
-2. Click `Offline & Downloads`.
-3. Choose the network policy:
-   - `Wi-Fi only`
-   - `Wi-Fi and metered`
-4. Review or change the download folder.
-5. Set the storage limit.
-6. Use the repair tools if needed:
-   - `Retry Failed`
-   - `Retry Waiting`
-   - `Retry Missing Files`
-   - `Remove Orphan Entries`
+`Wi-Fi only` is the default. With this setting, Cirque starts downloads only when Android reports the active network as Wi-Fi or Ethernet. If the phone is on mobile data, the download is blocked with a clear message.
 
-### Notes
+`Wi-Fi + phone data` allows downloads on either Wi-Fi or mobile data. Use this only if your phone plan and data allowance are suitable.
 
-- `Wi-Fi only` is enforced on desktop using Windows network-cost information.
-- Desktop enforces the storage limit both before queueing and again during transfer as a second guard.
-- A recommended storage limit is suggested based on current free space.
-- Storage breakdown can identify the largest local collections.
+### Storage limit
 
-### If something is wrong
+The storage limit is the maximum app-private download storage Cirque should use for downloaded albums and playlists.
 
-- If downloads are blocked, check whether the current network is metered and whether the policy allows it.
-- If downloads stop because of storage, remove content or increase the storage limit.
-- If completed entries exist without files, run `Retry Missing Files` or `Remove Orphan Entries`.
-
-[Back to Index](#index)
-
----
-
-## Keyboard Shortcuts
-
-Desktop supports keyboard-driven navigation and playback.
-
-### How to use it
-
-1. Use `Tab` and `Shift+Tab` to move focus.
-2. Use `Enter` or `Space` to activate the focused control.
-3. Use standard playback keys where available on your keyboard.
-
-### Notes
-
-- Windows media keys integrate through SMTC, not only through focused in-app controls.
-- Some shortcut behavior depends on which control currently has focus.
-
-### If something is wrong
-
-- If a key press does nothing, check whether focus is currently inside a text field.
-- If media keys affect another app, make Cirque the active media app again by interacting with playback once.
-
-[Back to Index](#index)
-
----
-
-## System Tray
-
-Cirque Desktop can remain available from the Windows notification area.
-
-### How to use it
-
-1. Minimize the app.
-2. Use the tray icon to reopen or control playback.
-3. Right-click the icon for tray actions.
-
-### Notes
-
-- Tray actions include play/pause, next track, open window, and exit.
-- `Minimize to tray` can be enabled from `Settings > Display`.
-
-### If something is wrong
-
-- If you do not see the tray icon, check the Windows hidden-icons area.
-- If minimizing still leaves the app in the taskbar, confirm `Minimize to tray` is enabled.
-
-[Back to Index](#index)
-
----
-
-## Support Cirque
-
-Cirque is free to use. No features are locked behind donations. Support is optional and helps keep the project alive.
-
-### How to use it
+How to change it:
 
 1. Open `Settings`.
-2. Click `About & Support`.
-3. Open `Support Cirque`.
-4. Choose one of the Stripe-hosted options:
-   - `Coffee - A$5`
-   - `Lunch - A$10`
-   - `Your choice`
-5. Complete payment in your normal browser.
+2. Tap `Offline & Downloads`.
+3. Find `Downloads`.
+4. Review `Used`, `Limit`, and `Available on device`.
+5. Enter a new limit in MB.
+6. Start the download again.
 
-### Notes
+### Note
 
-- Cirque never collects or stores card details.
-- Donation verification is a courtesy-only local thank-you state on this Windows device.
-- Verified support uses a signed return token after the hosted Stripe success flow.
-- Home can also show a normal `Support Cirque` reminder card after meaningful use: 14+ days since first meaningful playback, 7+ active-use days, and 20+ started tracks.
-- `Not Now` hides that Home reminder for 60 days.
-- `Don't Ask Again` only appears after the reminder has surfaced at least 3 times on this device.
-- Features do not unlock or change after donating.
+- Cirque stores downloads in its app-private Music folder.
+- Android removes this app-private storage if Cirque is uninstalled.
+- The storage limit is checked before and during downloads.
+- If the limit is reached, remove downloaded items from `Library` > `Downloads` or increase the limit in Settings.
+- The available-space number comes from Android storage available to Cirque, not a separate public Downloads folder.
 
-### If something is wrong
+## Streaming Quality
 
-- If the Stripe page opens, the support link itself is working.
-- If desktop does not show verified support afterward, the hosted verification endpoint or desktop public-key configuration may not yet be set up for that build.
+Streaming mode controls what Cirque asks Navidrome to send.
 
-[Back to Index](#index)
+### Original
 
----
+Use `Original` when you want the source file from Navidrome.
 
-## Release Notes
+Recommended for:
 
-Release Notes are intentionally separate from Help so this guide stays focused on everyday tasks rather than internal change history.
+- Best quality.
+- Home Wi-Fi.
+- Wired audio.
+- High-quality Bluetooth.
+- Avoiding unnecessary server-side transcoding.
 
-### How to use it
+### Transcode MP3
+
+Use `Transcode MP3` when you want Navidrome to send 192 kbps MP3.
+
+Useful for:
+
+- Slower networks.
+- Compatibility with source formats that do not play reliably.
+- Reducing bandwidth.
+
+Transcoding may increase startup delay because the server may need to convert the file.
+
+### How to change streaming mode
 
 1. Open `Settings`.
-2. Click `About & Support`.
-3. Open `Release Notes`.
+2. Tap `Playback`.
+3. Find `Streaming`.
+4. Tap `Original` or `Transcode MP3`.
+5. Confirm the active button is highlighted and says `Active`.
 
-### Notes
+## Background Playback And System Controls
 
-- Help explains how to use the app.
-- Release Notes explain what changed between versions.
+Cirque uses a Media3 service-backed player. This allows playback to continue outside the foreground screen and provides the foundation for Android media controls.
 
-[Back to Index](#index)
+### How to test it
 
----
+1. Start playback in Cirque.
+2. Leave the app.
+3. Confirm playback continues.
+4. Pull down notifications and look for media controls.
+5. Lock the phone and check lock-screen controls.
+6. Try play, pause, next, and previous from system controls.
+7. Disconnect headphones or Bluetooth and confirm playback pauses.
+
+### Android Auto artwork
+
+- Cirque sends track artwork to Android Auto through Android's media metadata system.
+- Cirque now also embeds a small downscaled artwork image in playback metadata where possible, so compact split-screen cards do not have to rely only on fetching the cover from the server.
+- Android Auto still controls the final layout. Some car screens may hide artwork in the smallest split-screen tile even when Cirque has supplied it.
+
+### If controls are missing
+
+- Allow notification permission if Android asks.
+- Start playback from inside Cirque first.
+- Check Android battery restrictions for Cirque.
+- Re-test after reinstalling the latest APK.
+
+## Bluetooth Audio
+
+Cirque uses Android's normal media audio path. Android, the phone hardware, and the audio device negotiate the Bluetooth codec.
+
+### How to get best quality
+
+1. Set Streaming to `Original`.
+2. Use headphones or speakers that support the codec you want.
+3. Play a track in Cirque.
+4. Use Android Developer Options if you want to inspect the negotiated codec.
+
+Common codecs include SBC, AAC, aptX, aptX HD, aptX Adaptive, LDAC, and LC3 / LE Audio.
+
+Cirque does not need its own Bluetooth codec switch.
+
+## Pulse
+
+Pulse is an optional listening-recap feature powered by the Navidrome Pulse plugin. It is not part of standard Navidrome or the normal Subsonic API. Cirque hides Pulse when the Pulse data playlist is missing or when the plugin has not generated a usable snapshot yet.
+
+### What Pulse can show
+
+Pulse can show weekly, monthly, and yearly recaps, depending on what periods are enabled in Settings > Pulse and what the plugin has generated.
+
+Current Cirque Pulse cards can include:
+
+- total listening minutes and plays
+- top artists, tracks, albums, genres, and moods
+- listening habits such as peak day, favourite time, weekday/weekend split, dayparts, and active hours; the breakdown numbers are total listening minutes, not play counts or percentages
+- listening shape such as variety score, repeat ratio, and top artist/album/genre concentration
+- library recency, including newer additions versus long-owned tracks
+- session counts, average session length, longest session, and days listened
+- podcast listening when the plugin provides podcast episode/minute data
+- top podcast channels when the plugin provides channel counts
+- podcast player breakdown when Pulse v0.1.6 or newer provides named-player counts
+- podcast by time-of-day when the plugin provides `podcast_by_daypart`
+- AI tag and My Tag breakdowns when the plugin provides tag play counts
+- mood, AI tag, and My Tag by time-of-day cards when the plugin provides grouped daypart fields
+- source/device breakdown when the plugin provides `source_breakdown` or the older `sources` map
+- playback-origin breakdown when the plugin provides `origin_breakdown`
+- streamed/downloaded breakdown when the plugin provides `playback_mode_breakdown`
+- source/origin signature patterns when the plugin provides `source_origin_matrix`
+- source by content type when the plugin provides `source_by_content_type`
+- comparison insights when Cirque can read the previous snapshot for the same period
+
+### Podcast and tag insight behavior
+
+Podcast, podcast player, daypart, source/origin/playback-mode, source/content, AI tag, and My Tag cards are conditional. They appear only when the Pulse snapshot contains the relevant fields. If you run an older Pulse plugin, these cards remain hidden rather than showing blank sections. Cirque now sends lightweight playback-attribution hints on music scrobbles: `nd_source` for Phone, Android Auto, Android TV, or Tablet; `nd_origin` for album, artist, playlist, search, smart mix, queue, or radio starts; and `nd_playback_mode` for streamed versus downloaded playback. Remote podcast episode streams append `nd_source` to the stream URL. Standard Navidrome ignores these extra values; navidrome-experimental `develop` and a compatible Pulse plugin must read them before source, origin, or playback-mode cards can show. These newer Pulse attribution cards are not available in the current `stable` navidrome-experimental channel.
+
+Podcast Listening compares podcast time with total listening time, shows episode count, formats podcast minutes as hours/minutes, lists top podcast channels, can show podcast players such as Car, Phone, or Desktop, and can show podcast listening by time of day when the plugin provides those counts.
+
+AI Listening Themes and Your Tag Patterns use the same ranked item shape as moods and genres. They turn tag counts into readable summaries instead of only listing raw numbers. Newer Pulse snapshots can also show how moods, AI tags, and My Tags change across morning, afternoon, evening, and night.
+
+### Comparison insights
+
+When the Pulse payload contains a previous snapshot for the same period type, Cirque adds a comparison card. It can compare listening time, podcast time, mood changes, variety score, and leading tag changes. If there is no previous snapshot, the comparison card is hidden.
+
+### If Pulse is missing
+
+1. Confirm the Pulse plugin is installed and enabled on the Navidrome server.
+2. Confirm the plugin has written the `Pulse-Data` playlist.
+3. Play music and wait for the plugin scheduler to generate a snapshot.
+4. Use Demo Data in the plugin if you need an immediate display test.
+5. Refresh Pulse in Cirque.
+## Donationware
+
+Cirque is donationware. Donations are optional and support development.
+
+### Donation links
+
+- $5 - Buy me a coffee: https://paypal.me/RFLundgren/5?app=cirque
+- $10 - Buy me lunch: https://paypal.me/RFLundgren/10?app=cirque
+- You decide, any amount: https://paypal.me/RFLundgren?app=cirque
+
+### Note
+
+The `app=cirque` parameter is a best-effort attribution hint. PayPal may ignore or remove custom parameters, so attribution still needs real-world verification.
 
 ## Troubleshooting
 
-Most problems on desktop fall into one of these groups: connection, playback, downloads, artwork, or local state.
+### Albums do not appear
 
-### How to use it
+1. Open Settings.
+2. Confirm the saved connection says `Connection saved`.
+3. Tap `Test Connection` if you changed server details.
+4. Open the same address, port, and HTTP/HTTPS combination in the phone browser.
+5. Confirm Navidrome has albums.
+6. Return to Home or Library.
 
-1. Open `Settings > Connection` and test the active profile.
-2. Confirm the same address works in a browser on the same PC.
-3. If playback fails, switch between `Original` and `Transcode MP3`.
-4. If only offline content appears, check `Offline Mode`.
-5. If downloads are stuck, review the network policy, storage limit, and repair actions.
-6. If the problem persists, open `Settings > About & Support > Diagnostics`.
-7. Turn on verbose diagnostics only when you need deeper troubleshooting.
-8. Reproduce the problem.
-9. Export a support bundle if needed.
+### Auto-detect does not find the server
 
-### Notes
+1. Confirm the phone and server are on the same Wi-Fi.
+2. Confirm the Port field matches the local Navidrome port.
+3. Confirm the selected `HTTP` or `HTTPS` option matches the local server.
+4. Confirm local access is not blocked by firewall rules.
+5. Use manual entry for Tailscale, VPN, domains, reverse proxies, internet-hosted servers, or routes outside the current local subnet.
 
-- Desktop diagnostics now cover more migration, download, help-loading, and infrastructure failures than earlier builds.
-- Artwork problems are often server-side metadata problems rather than Cirque rendering failures.
-- Database migration now checks schema state explicitly instead of silently assuming column changes succeeded.
+### Password disappears after saving
 
-### If something is wrong
+This is expected. Cirque stores token/salt credentials, not the raw password. Re-enter the password only when changing or recreating the connection.
 
-- Connection succeeds but content is missing: refresh the affected page and confirm the content exists in Navidrome itself.
-- Playback stops after one track: confirm the queue contains more than one item and the server can stream the next track through its own web interface.
-- Download retries never progress: confirm the current network policy allows the active Windows connection.
-- The app fails on startup after an update: reopen it once more and then inspect diagnostics if the issue repeats.
+### Feature seems missing after installing
 
-[Back to Index](#index)
+1. Confirm the launcher app says `Cirque`.
+2. Confirm About shows package `com.cirque.music`.
+3. Confirm About shows the expected debug version.
+4. Restart Cirque.
+5. If the old prototype is installed, uninstall `com.navidromestreamer`.
 
----
+### Playback does not start
 
-## Glossary
+1. Confirm the saved connection works.
+2. Try another track or album.
+3. Set Streaming to `Original`.
+4. If Original fails, try `Transcode MP3`.
+5. Confirm the phone has network access to the server.
 
-**Navidrome**  
-An open-source self-hosted music server for your own library.
+### Download is blocked
 
-**Subsonic API**  
-The API Cirque uses to talk to Navidrome and compatible servers.
+1. Open `Settings`.
+2. Tap `Offline & Downloads`.
+3. Find `Downloads`.
+4. If the message mentions Wi-Fi, connect to Wi-Fi or choose `Wi-Fi + phone data`.
+5. If the message mentions storage, remove downloaded albums/playlists or increase the storage limit.
+6. Try the download again.
 
-**Reverse Proxy**  
-A public-facing web server such as Caddy, Nginx, or Traefik that forwards external HTTPS traffic to Navidrome.
+### Library only shows Downloads
 
-**Tailscale / VPN**  
-A private network path used to reach your server securely without exposing it directly to the public internet.
+1. Open `Settings`.
+2. Find `Offline Mode`.
+3. Select `Online Library`.
+4. Return to `Library`.
 
-**SMTC**  
-Windows System Media Transport Controls: the Windows media overlay, hardware media key integration, taskbar media controls, and lock-screen media session.
+If Offline Mode is enabled, Library intentionally opens to Downloads and does not load live server sections.
 
-**AutoEQ**  
-A popular community format for headphone EQ correction presets.
+### Queue looks wrong
 
-**Impulse Response (IR)**  
-A captured room, cabinet, or effect response file used by convolution reverb processing.
+1. Tap stop.
+2. Start the album again.
+3. Open Playing.
+4. Confirm `Up Next` shows the expected album tracks.
+5. Use `Up`, `Down`, and `Remove` to adjust the queue.
 
-[Back to Index](#index)
+### Artwork does not appear
 
----
+1. Confirm artwork appears in Navidrome.
+2. Confirm the phone can reach the server.
+3. Try another album.
+4. If artwork is missing, Cirque should show a letter fallback.
 
 ## What Is Still Planned
 
-Some items remain outside the current desktop parity target or are still planned for future work.
+Phone work still planned:
 
-### Notes
+- Friendlier error messages.
+- Notification and lock-screen polish.
+- Release packaging.
+- Podcast settings are still not built yet:
+  - newest episodes count
+  - show newest feed
+  - episode sort order
+- Recursive folder actions are still not built:
+  - full-tree `Play All`
+  - full-tree `Shuffle`
+  - `Add entire folder tree to playlist`
 
-- Lyrics are still planned.
-- Track ratings are still planned.
-- Optional external scrobbling such as Last.fm or ListenBrainz is still planned.
-- Desktop playback attribution is already implemented for Navidrome-compatible server builds that support `nd_source`, `nd_origin`, and `nd_playback_mode` for music playback, with podcast playback remaining source-only by design.
-- Folder browsing is already implemented for supported servers, but recursive whole-tree folder queue actions beyond the current visible level are still planned.
-- Room-measurement capture and measurement-driven room correction are not part of the current desktop parity target.
-- Online AutoEQ repository browsing is not part of the current desktop parity target.
-- Full custom theme editing and theme import/export are still planned.
-- Windows Jump List support is still planned.
-- MSIX installer and update packaging are still planned.
+Future device work:
 
-[Back to Index](#index)
+- Tablet-specific layouts.
+- Android Auto expansion for Podcasts and Folders.
+- Android TV polish and broader large-screen refinement.
 
+## Project Tracking
 
+Project tracking now lives in:
 
+- `planned-roadmap.md`: active short-form roadmap for current Android work.
+- In-app `Release Notes`: user-facing summary of completed changes by version.
 
+Update the roadmap and release notes after meaningful build or test cycles.
