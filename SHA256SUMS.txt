@@ -1,1 +1,2 @@
-633c9f3c405b2505204a6207b1a0ddbca8db91fcd26164d6163311e3bbeb5834  downloads/cirque-0.1.161.apk
+d6e603cd7c6d6df32f85ea562b915ed3ba780b472120e649df974f316dd3fbf3  downloads/Cirque.Desktop.v1.0.41.win-x64.Setup.exe
+05682e18d9c256efa42b3e7c5b6da13048effa8baeda94bf0f9f5b48d04679ac  downloads/Cirque.Desktop.v1.0.41.win-arm64.Setup.exe
