@@ -31,13 +31,16 @@ Cirque now supports phone, tablet, Android Auto, and Android TV from one shared 
 23. [Download Network And Storage Settings](#download-network-and-storage-settings)
 24. [Streaming Quality](#streaming-quality)
 25. [Bit-Perfect USB Playback](#bit-perfect-usb-playback)
-26. [Background Playback And System Controls](#background-playback-and-system-controls)
-27. [Bluetooth Audio](#bluetooth-audio)
-28. [Pulse](#pulse)
-29. [Donationware](#donationware)
-30. [Troubleshooting](#troubleshooting)
-31. [What Is Still Planned](#what-is-still-planned)
-32. [Project Tracking](#project-tracking)
+26. [Loudness Levelling](#loudness-levelling)
+27. [Audio Quality Badges](#audio-quality-badges)
+28. [Background Playback And System Controls](#background-playback-and-system-controls)
+29. [Bluetooth Audio](#bluetooth-audio)
+30. [Pulse](#pulse)
+31. [Donationware](#donationware)
+32. [Troubleshooting](#troubleshooting)
+33. [Privacy And Online Lookups](#privacy-and-online-lookups)
+34. [What Is Still Planned](#what-is-still-planned)
+35. [Project Tracking](#project-tracking)
 
 ## Confirm You Are On The Right Build
 
@@ -55,7 +58,7 @@ Use this section after installing a new APK, especially if a feature appears to 
 ### Current release APK
 
 ```text
-downloads/cirque-0.1.198.apk
+downloads/cirque-0.1.205.apk
 ```
 
 ### Note
@@ -716,6 +719,8 @@ Album Detail shows the tracks for one album and starts album playback.
 
 - If you start from a middle track, Cirque still builds the full album queue.
 - The current track is highlighted.
+- Under the album name, a quality badge shows the album's tier and, when every song matches,
+  its format, for example `Hi-Res` `FLAC 24/96`. See [Audio Quality Badges](#audio-quality-badges).
 - Track numbers and durations appear when the server provides them.
 
 ### Add a song to a playlist
@@ -807,6 +812,36 @@ Playing is the full playback control screen.
 7. Swipe right for next track.
 8. Swipe left for previous track.
 9. Scroll to `Up Next` to work with the queue.
+10. Check the quality badge under the song title to see whether playback is bit-perfect,
+    converted or transcoded. See [Audio Quality Badges](#audio-quality-badges).
+
+### Visualiser
+
+- Spectrum bars move with the music over the bottom of the artwork, and an ambient background
+  fills the screen with a blurred version of the artwork that breathes with the loudness.
+- Choose `Spectrum bars`, `Ambient background`, `Both` or `Off` under `Playing screen visualiser`
+  in `Settings` > `Display`. `Both` is the default.
+- They only read a copy of the audio, so playback is unchanged, including Bit-perfect USB, where
+  they read the audio waiting in the USB buffer rather than tapping the stream to the DAC.
+- They pause with the music and stop while Playing is closed. The blur needs Android 12 or
+  later; older phones get a fainter wash. Not on Android TV yet.
+
+### Lyrics
+
+- The `Lyrics` panel under the controls shows the song's lyrics. Tap its heading to hide or
+  show it.
+- Cirque asks your server first. It only reads: nothing on the server or in your music files is
+  changed. Lyrics embedded in a file or in a `.lrc` beside it appear once Navidrome has them.
+- If the server has none, Cirque asks LRCLIB (lrclib.net), a free lyrics database, sending only
+  the song's title, artist, album and length.
+- Timed lyrics scroll with the song and highlight the current line. Tap a line to jump there.
+  Untimed lyrics are shown as plain text.
+- Results, including "no lyrics found", are kept on the phone so each song is looked up once.
+  `Look again` asks again.
+- To remove the panel completely, tap `Hide lyrics` in `Settings` > `Display`. With lyrics off,
+  Cirque does not look lyrics up anywhere.
+- Turn off `Online lyrics lookup` to use only your server's lyrics, or `Clear kept lyrics`, in
+  `Settings` > `Display`.
 
 ### Note
 
@@ -943,14 +978,14 @@ standard playback.
 
 ## Bit-Perfect USB Playback
 
-With a compatible USB DAC, Cirque can play original FLAC streams and downloaded FLAC files
-straight to the DAC, bypassing Android's mixer, so the DAC receives the file's exact samples. It
+With a compatible USB DAC, Cirque can play original FLAC, ALAC (Apple Lossless), WAV and AIFF
+streams and downloads straight to the DAC, bypassing Android's mixer, so the DAC receives the file's exact samples. It
 is opt-in.
 
 1. Connect the USB DAC to the phone with its normal adapter or powered hub.
 2. Open `Settings` then `Playback`, and enable `Prefer direct USB DAC` under `Bit-perfect USB`.
-3. Play a stereo FLAC: an original-quality stream (`Original` streaming mode) or a downloaded
-   FLAC, including offline. The first time, allow the
+3. Play a stereo FLAC, ALAC, WAV or AIFF song: an original-quality stream (`Original` streaming
+   mode) or a download, including offline. The first time, allow the
    Android USB prompt. The player shows `Preparing Direct USB`, then the format and `Direct USB`.
    Pressing pause or skipping while it says `Preparing` also stays on direct USB.
 4. Use the controls as usual. Play and pause keep the DAC connection open. Next, previous,
@@ -966,8 +1001,9 @@ How it behaves:
   USB DAC` is on, because any processing would change the audio. This also applies to songs that
   fall back to standard playback.
 - Phone calls pause direct USB and it resumes afterwards; another music app starting pauses it
-  (and it stays paused); navigation prompts briefly lower the volume (the output is bit-perfect again as soon as
-  the prompt ends).
+  (and it stays paused). Navigation prompts briefly turn the DAC's own volume down when it has
+  one, so the output stays bit-perfect; on a DAC without one, Cirque lowers the audio instead
+  and it is bit-perfect again as soon as the prompt ends.
 - Unplugging the DAC stops direct USB without playing anything through the phone speaker.
 - After the app restarts, pressing play resumes over direct USB at the saved position.
 - Plays over direct USB are scrobbled, and "sleep after this track" works the same as on
@@ -975,20 +1011,66 @@ How it behaves:
 - Streams and downloads can be mixed in one queue and share the same USB session. If a
   downloaded file has gone missing, Cirque plays the original file from the server instead when
   it is reachable.
-- Songs that are not eligible (transcoded MP3, non-FLAC downloads, mono or unusual bit depths)
-  play through standard Android playback instead, and a later eligible song returns to direct USB. If a FLAC cannot start on the DAC,
+- Lossy songs (MP3, AAC, Opus, Vorbis) and streams in `Transcode MP3` mode also play over
+  direct USB, decoded on the phone, so a mixed queue never switches output. They are not
+  bit-perfect (the Playing screen shows no tick), and mono files play on both channels. Seeking
+  in a `Transcode MP3` stream restarts the song, because the server cannot jump within a
+  transcode. Turn this off with `Lossy songs over direct USB` in `Settings` > `Playback`.
+- Songs that are not eligible (floating-point WAV, more than two channels, unusual bit depths,
+  or lossy songs with the setting above off) play through standard Android playback instead, and a later eligible song returns to direct USB. If a FLAC cannot start on the DAC,
   Cirque reports `Direct USB unavailable` rather than switching that FLAC to the speaker.
 - Bluetooth, Android Auto audio output and the phone speaker are not part of this route.
-- The player shows the format actually sent to the DAC, for example `FLAC 24-bit / 96.0 kHz • Direct USB`.
+- The Playing screen shows `24/96 · Bit-perfect` with a tick while the DAC receives the file's
+  exact samples, checked against the format actually being sent. See
+  [Audio Quality Badges](#audio-quality-badges). The mini-player shows the format sent to the
+  DAC, for example `FLAC 24-bit / 96.0 kHz • Direct USB`.
 - About ten seconds of audio is buffered, so a slow start of the next streamed song does not
   cause a gap. If the connection drops (for example after a long pause), Cirque reconnects and
   continues from the same point instead of restarting the song.
+
+### DAC volume
+
+Most USB DACs have their own volume control that the phone can set. While direct USB plays,
+Cirque uses it:
+
+- The phone's volume keys, the system volume panel and the slider under the quality badge on
+  the Playing screen set the DAC's own volume. The samples are not changed, so playback stays
+  bit-perfect. The slider shows the level sent to the DAC, for example `DAC volume −24.0 dB`.
+- Cirque remembers the level for each DAC. The first time it meets a DAC it keeps the DAC's
+  current level, but never starts louder than 20 dB below the DAC's maximum.
+- Turning the volume all the way down mutes the DAC.
+- When direct USB stops (for example a song that plays through standard playback, or turning
+  Bit-perfect USB off), Cirque puts the DAC's volume back as it found it.
+- A DAC that offers no volume control the app can use keeps working as before: use the DAC's
+  own buttons. `Settings` > `Playback` says which kind your DAC is.
+- To leave the DAC's volume alone, tap `Leave the DAC volume alone` in `Settings` >
+  `Playback`. This takes effect the next time direct USB starts.
+
+### Which songs will play bit-perfect
+
+With `Prefer direct USB DAC` on and a DAC plugged in, song quality badges show a check mark
+when the song will play bit-perfect on that DAC: an original FLAC, ALAC, WAV or AIFF (streamed in `Original` mode,
+or downloaded unconverted), stereo, at a sample rate and bit depth the DAC plays. In Album
+Detail the album's badge gets the check mark when every song qualifies.
+
+- Library shows a `Bit-perfect only` chip under the filter box. It hides songs that would not
+  play bit-perfect; albums, artists and other rows stay. Playing from the filtered list queues
+  only those songs.
+- Cirque learns a DAC's formats the first time it plays direct USB, or straight away with
+  `Read DAC formats` in `Settings` > `Playback` (this briefly takes the DAC from Android, so do it
+  while nothing is playing). `Settings` > `Playback` then lists the DAC's rates, bit depths and
+  volume range.
+- Once Cirque knows the DAC's formats, a song at a rate the DAC cannot play goes to standard
+  playback straight away instead of trying direct USB first.
+- If a DAC will not list its sample rates, Cirque remembers each rate it has played, and Settings
+  says `(played so far)`.
 
 ### Checking that playback is bit-perfect
 
 Every FLAC song that plays over direct USB from its start to its end is checked while it plays:
 Cirque fingerprints exactly what it sends to the DAC and compares it with the fingerprint stored
-inside the FLAC file. To see the results:
+inside the FLAC file. ALAC, WAV and AIFF files store no fingerprint, so they are not listed. To
+see the results:
 
 1. Open `Settings` > `Diagnostics` and scroll to `USB DAC`.
 2. Tap `Bit-perfect check`.
@@ -1015,6 +1097,101 @@ closed. If you have a downloaded FLAC, it also checks that file directly.
 If the player says `Direct USB unavailable`, enable diagnostics there and look for the `usb-dac`
 entries.
 
+## Loudness Levelling
+
+Loudness levelling evens out the volume between songs, so a quiet album does not follow a loud
+one. It uses the ReplayGain values your Navidrome server reports for each song (scanned from
+the files' ReplayGain tags).
+
+### How to turn it on
+
+1. Open `Settings` then `Playback`.
+2. Under `Loudness levelling`, tap `Track` or `Album`.
+   - `Track`: every song plays at about the same loudness. Best for shuffle and playlists.
+   - `Album`: whole albums are levelled, keeping the quiet and loud songs within an album as the
+     artist meant. A song without an album value uses its track value.
+3. Optionally move `Preamp` to raise or lower every levelled song.
+
+### How it works
+
+- With `Prefer direct USB DAC` and a DAC volume (see [DAC volume](#dac-volume)), levelling
+  changes the DAC's own volume at each song change, so the samples stay untouched and the
+  Playing screen still shows `Bit-perfect`. The slider line shows it, for example
+  `DAC volume −27.2 dB · levelled −3.2 dB (track)`. It changes when the next song is actually
+  heard, not when it starts loading.
+- On a DAC without a volume control, direct USB plays without levelling, because changing the
+  samples would no longer be bit-perfect.
+- Standard playback turns songs down with the player's volume. It cannot turn a song up past
+  full level, so if quiet songs stay quiet, lower the `Preamp` (for example to −6 dB) to give
+  them room. With a DAC volume the same limit is the DAC's maximum, and the slider line says
+  `DAC limit reached` when a song wanted more.
+- Songs without ReplayGain tags play unchanged (the preamp does not apply to them), and the
+  slider line says `no ReplayGain tags`.
+- Downloads keep their ReplayGain values, so levelling also works offline.
+- Navidrome must have ReplayGain values for your files. If none of your songs are levelled,
+  run a ReplayGain scan on the files (for example with foobar2000, beets or MusicBrainz Picard
+  plugins) and rescan the library in Navidrome.
+
+## Audio Quality Badges
+
+Cirque labels songs and albums with the quality of the file, and the Playing screen shows what
+actually reaches your headphones or DAC.
+
+### Song badges
+
+Song rows in Library, Search, playlists, artist pages and downloads show a small badge such as
+`FLAC 24/96`, `DSD64` or `MP3 320`. The colour follows the quality, but the text always says it:
+
+- Purple: DSD.
+- Gold, `Hi-Res`: lossless above 48 kHz, for example `FLAC 24/96`.
+- Blue, `24-bit`: lossless 24-bit at 44.1 or 48 kHz, for example `FLAC 24/48`.
+- Green, `CD`: other lossless files, for example `FLAC 16/44.1`.
+- Plain: lossy files such as MP3 or AAC, with their bitrate.
+
+### Album badges
+
+- Albums in Home, Library, Search and artist pages show their tier (`Hi-Res`, `24-bit`, `CD` or
+  `DSD`) when your Navidrome server reports it. An album's tier is that of its lowest track, and
+  an album with any lossy track has no tier. Older servers do not report album tiers, so those
+  albums show no badge.
+- Album Detail works the tier out from the album's songs on any server. When every song has the
+  same format it shows it once, for example `Hi-Res` `FLAC 24/96`. When the songs differ it says
+  `Mixed resolutions` and each song row shows its own badge.
+
+### Playing screen
+
+Under the song title, a badge shows what reaches the output:
+
+- `24/96 · Bit-perfect` (filled, with a tick): Bit-perfect USB is sending the file's exact
+  samples to the DAC at the file's own sample rate and bit depth. This is checked against what
+  is actually being sent, not just the setting.
+- `24/96 → 16-bit` or `24/96 → 16/48` (outline): the original file, changed on the phone.
+  Standard Android playback hands out 16-bit audio, so files above 16-bit show this unless they
+  play over Bit-perfect USB.
+- `24/96 · volume lowered`: Bit-perfect USB on a DAC without a volume control, while a
+  navigation prompt briefly lowers the audio. The tick returns when the prompt ends. With a DAC
+  volume the prompt turns the DAC down instead and the tick stays.
+- A check mark on a song's quality badge in lists means it will play bit-perfect on the DAC that
+  is plugged in. See [Which songs will play bit-perfect](#which-songs-will-play-bit-perfect).
+- `FLAC → MP3 192` (grey): the server sent a converted stream (`Transcode MP3` mode, or the MP3
+  retry for a file that would not play), or the download is a converted copy.
+- Just the file's badge, such as `FLAC 16/44.1`: standard playback, where Android's mixer
+  cannot be read back, so Cirque makes no claim.
+
+The badge updates on every song change, when the DAC is plugged in or unplugged, and when
+playback falls back to standard playback. Podcast episodes have no badge.
+
+### Notes
+
+- Badges need the server to send the songs' sample rate and bit depth. Navidrome leaves these
+  out for client names listed in its `Subsonic.LegacyClients` setting, so `Cirque` must not be
+  on that list.
+- Downloads keep the quality they were saved with. Downloads always ask the server for the
+  original file. Downloads saved by older Cirque versions get their badge the next time Smart
+  Sync refreshes them, when the saved file is the original.
+- A CD rip that was upsampled to 24/96 shows as `Hi-Res`: the badge describes the file, and
+  cannot tell how it was made.
+
 ## Background Playback And System Controls
 
 Cirque uses a Media3 service-backed player. This allows playback to continue outside the foreground screen and provides the foundation for Android media controls.
@@ -1035,7 +1212,19 @@ Cirque uses a Media3 service-backed player. This allows playback to continue out
   USB position. Play, pause, seek, next and previous all stay on direct USB.
 - Phone calls pause direct USB and it resumes afterwards. Another music app starting pauses it.
   Navigation prompts briefly lower its volume.
+- The volume keys set the DAC's own volume when it has one; the system volume panel shows it as
+  a separate volume. See [DAC volume](#dac-volume).
 - Unplugging the DAC stops direct USB without playing through the phone speaker.
+
+### Home-screen widget
+
+1. Touch and hold an empty spot on the home screen and tap `Widgets`.
+2. Find `Cirque` and drag `Now Playing` onto the home screen.
+3. Resize it: wide shows the artwork, title and artist; narrow shows the title and buttons.
+
+- Previous, play/pause and next work like the notification buttons, including during
+  Bit-perfect USB playback. Tap anywhere else on the widget to open Cirque.
+- With Cirque closed, play on the widget starts the last saved queue again.
 
 ### Android Auto artwork
 
@@ -1192,6 +1381,15 @@ If Offline Mode is enabled, Library intentionally opens to Downloads and does no
 4. Confirm `Up Next` shows the expected album tracks.
 5. Use `Up`, `Down`, and `Remove` to adjust the queue.
 
+### Lyrics do not appear
+
+1. If there is no Lyrics panel, tap `Show lyrics` in `Settings` > `Display`. If the panel is
+   there but closed, tap its heading.
+2. `No lyrics found` means the server had none and LRCLIB has no match, or `Online lyrics
+   lookup` is off in `Settings` > `Display`.
+3. Check the song's title and artist tags, then tap `Look again`. A no-match result is kept for
+   a week before Cirque asks again by itself.
+
 ### Artwork does not appear
 
 1. Confirm artwork appears in Navidrome.
@@ -1199,13 +1397,25 @@ If Offline Mode is enabled, Library intentionally opens to Downloads and does no
 3. Try another album.
 4. If artwork is missing, Cirque should show a letter fallback.
 
+## Privacy And Online Lookups
+
+- Cirque has no advertising, analytics or tracking. It talks to the Navidrome server you
+  configure, and your listening history and personal details are never sent anywhere else.
+- Lyrics: when your server has none for a song, Cirque asks LRCLIB (lrclib.net), sending only
+  the song's title, artist, album and length. Turn it off with `Online lyrics lookup` in
+  `Settings` > `Display`.
+- AutoEQ import downloads headphone correction profiles from the AutoEQ project on GitHub, only
+  when you use it.
+- Donation links open Stripe-hosted checkout pages in your browser.
+
 ## What Is Still Planned
 
 Phone work still planned:
 
 - Friendlier error messages.
 - Notification and lock-screen polish.
-- Bit-perfect USB for formats other than stereo 16/24/32-bit FLAC.
+- Direct USB for DSD and multichannel files.
+- Lyrics and the visualiser on Android TV.
 - Release packaging.
 - Podcast settings are still not built yet:
   - newest episodes count

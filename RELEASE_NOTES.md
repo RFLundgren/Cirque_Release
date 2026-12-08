@@ -1,5 +1,43 @@
 # Cirque Release Notes
 
+## 0.1.205
+
+This release builds on 0.1.198's bit-perfect USB playback with more formats, DAC hardware volume, loudness levelling and quality badges, and adds lyrics, a visualiser and a home-screen widget.
+
+FLAC bit-perfect playback is unchanged from 0.1.198 and tested on a FiiO BTR17. The other items below are new and have not been through the same hardware testing yet, so please report anything odd.
+
+### Bit-Perfect USB
+
+- **More formats:** ALAC (Apple Lossless), WAV (including RF64 and extensible) and AIFF now play bit-perfect over direct USB, streamed in `Original` mode or downloaded.
+- **Lossy songs over direct USB:** MP3, AAC, Opus, Vorbis and `Transcode MP3` streams can also play over direct USB, decoded on the phone, so a mixed queue never switches output. They are not bit-perfect and show no tick. Turn it off with `Lossy songs over direct USB` in `Settings` > `Playback`.
+- **DAC hardware volume:** while direct USB plays, the phone's volume keys and a new slider on the Playing screen set the DAC's own volume, so the samples stay untouched. Cirque remembers the level for each DAC, starts a new DAC at a moderate level, and puts the DAC back as it found it when direct USB stops. Navigation prompts turn the DAC down instead of changing the audio.
+- **More DACs:** direct USB reads each DAC's own descriptors to choose its interface, format and clock, and supports USB Audio Class 1 DACs. A song at a sample rate the DAC cannot play goes straight to standard playback.
+
+### Loudness Levelling
+
+- Track and Album levelling in `Settings` > `Playback`, using the ReplayGain values Navidrome reports, with a preamp. Over bit-perfect USB it works through the DAC's own volume; standard playback turns loud songs down. Downloads keep their ReplayGain values.
+
+### Quality Badges
+
+- Songs show a quality badge such as `FLAC 24/96`, `DSD64` or `MP3 320` in Library, Search, playlists, artist pages and on Android TV, coloured by tier: DSD, Hi-Res, 24-bit or CD. Albums show their tier.
+- With bit-perfect USB on, badges get a tick when the song will play bit-perfect on the plugged-in DAC, Album Detail marks albums where every song does, and Library has a `Bit-perfect only` filter. `Settings` > `Playback` shows the DAC's sample rates, bit depths and volume range.
+- The Playing screen shows what reaches the output: `24/96 · Bit-perfect` with a tick, `24/96 → 16-bit` when standard playback reduces the file, or `FLAC → MP3 192` when the server converted the stream.
+
+### Playing Screen And Widget
+
+- **Lyrics:** a Lyrics panel reads lyrics from your Navidrome server first (read only), then asks LRCLIB (lrclib.net) when the server has none, sending only the song's title, artist, album and length. Timed lyrics scroll with the song and highlight the current line; tap a line to jump there. Each song is looked up once and kept on the phone. `Settings` > `Display` can hide lyrics completely or keep them server-only.
+- **Visualiser:** spectrum bars over the artwork and an ambient background of blurred artwork that moves with the music. They only read a copy of the audio, so bit-perfect output is unchanged. Choose in `Settings` > `Display`.
+- **Home-screen widget:** a Now Playing widget with artwork, title and controls. It works during bit-perfect USB playback and restarts the last queue when Cirque is closed.
+
+### Fixes
+
+- Playing no longer says `Direct USB unavailable` after the DAC was unplugged, or on later songs after one song could not start over USB.
+- Downloads always fetch the original file, so a server-side bitrate limit can no longer convert them, and they keep their format details for badges offline.
+
+### Privacy
+
+- The only new outside connection is the optional LRCLIB lyrics lookup described above. See [PRIVACY.md](PRIVACY.md).
+
 ## 0.1.198
 
 This release adds bit-perfect USB DAC playback and brings the public APK up to date with everything since 0.1.161.

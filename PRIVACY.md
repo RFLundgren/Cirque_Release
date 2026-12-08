@@ -15,6 +15,7 @@ Cirque stores the information needed to connect to your server:
 - Offline download metadata
 - Playback queue state
 - Downloaded audio files that you choose to save for offline playback
+- Lyrics found for songs you have played
 
 Cirque does not store your server password directly after a successful save. It stores the token and salt needed for Navidrome/Subsonic authentication.
 
@@ -22,11 +23,16 @@ Cirque does not store your server password directly after a successful save. It 
 
 Cirque sends requests to the Navidrome/Subsonic server that you configure. Those requests include normal music-client actions such as browsing, searching, streaming, downloading, starring, playlist editing, and scrobbling play progress.
 
+## Optional Online Lookups
+
+- Lyrics: when your server has no lyrics for a song, Cirque asks LRCLIB (lrclib.net), sending only the song's title, artist, album and length. Results are kept on the device. Turn this off with `Online lyrics lookup` in `Settings` > `Display`.
+- AutoEQ import downloads headphone correction profiles from the AutoEQ project on GitHub, only when you use it.
+
+Your listening history and personal details are not sent to these services.
+
 ## Donations
 
-Donation links open PayPal in a browser or PayPal app. PayPal processes that transaction. Cirque does not receive payment card details.
-
-Donation links include a best-effort `app=cirque` attribution parameter. PayPal may remove or ignore that parameter, so attribution is not guaranteed.
+Donation links open Stripe-hosted checkout pages in your browser. Stripe processes that transaction. Cirque does not receive payment card details.
 
 ## Third Parties
 
@@ -40,4 +46,4 @@ Downloaded music is stored in Cirque's app-private storage area. Removing the ap
 
 ## Current Build Status
 
-This is an early phone-focused build. Tablet, Android Auto, and Android TV support are still in progress.
+Cirque supports Android phones, tablets, Android Auto and Android TV. Tablet layouts and Android TV polish are still in progress.

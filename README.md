@@ -4,21 +4,23 @@ Cirque is a native Android music player for self-hosted Navidrome libraries, and
 
 ## Bit-Perfect Playback On Android
 
-Android normally sends every app's audio through its own mixer, which resamples and reprocesses it before your DAC hears it. Cirque bypasses that: with a USB DAC plugged in, it drives the DAC over its own USB audio driver, so the DAC receives exactly the samples in your FLAC files.
+Android normally sends every app's audio through its own mixer, which resamples and reprocesses it before your DAC hears it. Cirque bypasses that: with a USB DAC plugged in, it drives the DAC over its own USB audio driver, so the DAC receives exactly the samples in your files.
 
-- **Untouched audio:** original FLAC streams from Navidrome and downloaded FLAC files, at 16, 24 and 32-bit, straight to the DAC.
+- **Untouched audio:** FLAC, ALAC (Apple Lossless), WAV and AIFF, streamed from Navidrome in original quality or played from downloads, at 16, 24 and 32-bit, straight to the DAC.
+- **Volume without touching the samples:** the volume keys and a Playing-screen slider set the DAC's own hardware volume, and ReplayGain levelling and navigation-prompt ducking use it too.
+- **You can see it:** quality badges show each song's format and tick the songs that will play bit-perfect on the DAC you have plugged in, with a `Bit-perfect only` filter, and the Playing screen shows `24/96 · Bit-perfect` while it does.
 - **Proven, not promised:** `Settings` > `Diagnostics` > `Bit-perfect check` compares every song sent to the DAC with the FLAC file's own fingerprint and marks it `BIT-PERFECT`.
 - **A real player, not a demo:** gapless albums, one USB session across songs, seeking, the notification, lock screen and Android Auto controls, calls and navigation prompts, and a clean stop when the DAC is unplugged.
 - **Cirque's own code:** the USB transport and decoding were written from scratch for Cirque. Only libFLAC (BSD licence) is bundled.
 
-Tested on a FiiO BTR17 at 44.1/16, 48/16 and 96/24.
+FLAC bit-perfect playback is tested on a FiiO BTR17 at 44.1/16, 48/16 and 96/24. ALAC, WAV, AIFF, DAC volume and levelling are new in 0.1.205 and have not been through the same hardware testing yet, so please report anything odd.
 
 Cirque is closed-source and currently distributed directly for testing. It targets Android phone, tablet, Android Auto, and Android TV use, with one shared playback core and a growing set of device-specific interface refinements.
 
 ## Current Download
 
-- APK: [downloads/cirque-0.1.198.apk](downloads/cirque-0.1.198.apk)
-- Version: `0.1.198`
+- APK: [downloads/cirque-0.1.205.apk](downloads/cirque-0.1.205.apk)
+- Version: `0.1.205`
 - Package: `com.cirque.music`
 - Build type: signed release APK
 - Minimum Android version: Android 8.0 / API 26
@@ -33,24 +35,27 @@ If Android warns that the app came from an unknown source, allow installation fr
 - Downloads albums and playlists for offline playback with storage limits, retry support, and Smart Sync
 - Includes Android Auto support for safe in-car browsing and playback
 - Includes Android TV support with a dedicated D-pad interface, TV Home, TV Library, TV Playing, QR-based phone-to-TV profile transfer, TV Pulse, and a dark listening screen
-- Plays original FLAC bit-perfect to a USB DAC, bypassing Android's mixer, with a built-in check that proves each song arrived unchanged
+- Plays FLAC, ALAC, WAV and AIFF bit-perfect to a USB DAC, bypassing Android's mixer, with a built-in check that proves each FLAC arrived unchanged
+- Shows lyrics on the Playing screen (from your server, or LRCLIB when it has none), a spectrum and ambient visualiser, and a Now Playing home-screen widget
 - Includes software DSP audio profiles with EQ, dynamics, route-based profile assignment, A/B bypass, meters, AutoEQ import, and room-measurement support
 - Supports Pulse recaps where the server/plugin stack exposes them
 - Supports Podcasts, Folders, AI Tags, and My Tags where the connected server exposes the required experimental endpoints
 
-## Coming Next (In Testing)
+## Current Release Highlights
 
-These are built and being tested, and are not in the current download yet:
+Version `0.1.205` builds on the bit-perfect playback of 0.1.198:
 
 - **More bit-perfect formats:** ALAC (Apple Lossless), WAV and AIFF. MP3, AAC, Opus and Vorbis can also play over direct USB (not bit-perfect) so a mixed queue never switches output.
 - **DAC hardware volume:** the volume keys and a Playing-screen slider set the DAC's own volume, so playback stays bit-perfect. Navigation prompts duck the DAC instead of the audio.
 - **Loudness levelling:** Track or Album ReplayGain, applied through the DAC's own volume over USB.
 - **Quality badges:** each song's format (for example FLAC 24/96), a tick on songs that will play bit-perfect on your DAC, a `Bit-perfect only` filter, and `24/96 · Bit-perfect` on the Playing screen.
-- **Playing screen:** lyrics (from your server, or LRCLIB when it has none), a spectrum and ambient visualiser, and a Now Playing home-screen widget.
+- **Playing screen:** lyrics (from your server, or LRCLIB when it has none; can be hidden in Settings), a spectrum and ambient visualiser, and a Now Playing home-screen widget.
 
-## Current Release Highlights
+See [RELEASE_NOTES.md](RELEASE_NOTES.md) for details.
 
-Version `0.1.198` adds bit-perfect USB DAC playback and the podcast and Pulse work since 0.1.161.
+### Previously, in 0.1.198
+
+Version `0.1.198` added bit-perfect USB DAC playback and the podcast and Pulse work since 0.1.161.
 
 - **Bit-perfect USB DAC playback** (opt-in, `Settings` > `Playback` > `Bit-perfect USB`): original FLAC streams and downloads go straight to a compatible USB DAC, bypassing Android's mixer, at 16, 24 or 32-bit. It's gapless, keeps one USB session across songs, and supports all the usual controls, the notification, lock screen and Android Auto. It stops cleanly when the DAC is unplugged.
 - **Proof it is bit-perfect:** `Settings` > `Diagnostics` > `Bit-perfect check` compares each song sent to the DAC with the FLAC file's own fingerprint and marks it `BIT-PERFECT`.
@@ -58,12 +63,11 @@ Version `0.1.198` adds bit-perfect USB DAC playback and the podcast and Pulse wo
 - **Pulse and podcasts:** a Podcast Story page, episode details, downloaded podcast plays counted, and better played/resume reporting.
 - **Android Auto:** more reliable compact artwork and automatic recovery from stale sources.
 
-See [RELEASE_NOTES.md](RELEASE_NOTES.md) for details.
-
 ## Bit-Perfect USB Notes
 
 - It needs a USB DAC that Android exposes as a USB Audio Class device. It's tested on a FiiO BTR17.
-- It needs `Original` streaming mode or downloaded FLAC files. MP3 and transcoded streams use standard playback.
+- Bit-perfect needs `Original` streaming mode or downloaded files in FLAC, ALAC, WAV or AIFF. MP3, AAC, Opus, Vorbis and transcoded streams can still play over direct USB, decoded on the phone, but are not bit-perfect.
+- DSD, multichannel and floating-point files use standard playback.
 - Audio Profiles (EQ and effects) are switched off while bit-perfect USB is on.
 - Bluetooth, Android Auto audio output and the phone speaker are not part of this route.
 
