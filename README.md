@@ -1,6 +1,17 @@
 # Cirque Android Release
 
-Cirque is a native Android music player for self-hosted Navidrome libraries. This repository is the public distribution point for the release APK, installation notes, user help, and release notes.
+Cirque is a native Android music player for self-hosted Navidrome libraries, and one of very few Android players that can play your music **bit-perfect** to a USB DAC. This repository is the public distribution point for the release APK, installation notes, user help, and release notes.
+
+## Bit-Perfect Playback On Android
+
+Android normally sends every app's audio through its own mixer, which resamples and reprocesses it before your DAC hears it. Cirque bypasses that: with a USB DAC plugged in, it drives the DAC over its own USB audio driver, so the DAC receives exactly the samples in your FLAC files.
+
+- **Untouched audio:** original FLAC streams from Navidrome and downloaded FLAC files, at 16, 24 and 32-bit, straight to the DAC.
+- **Proven, not promised:** `Settings` > `Diagnostics` > `Bit-perfect check` compares every song sent to the DAC with the FLAC file's own fingerprint and marks it `BIT-PERFECT`.
+- **A real player, not a demo:** gapless albums, one USB session across songs, seeking, the notification, lock screen and Android Auto controls, calls and navigation prompts, and a clean stop when the DAC is unplugged.
+- **Cirque's own code:** the USB transport and decoding were written from scratch for Cirque. Only libFLAC (BSD licence) is bundled.
+
+Tested on a FiiO BTR17 at 44.1/16, 48/16 and 96/24.
 
 Cirque is closed-source and currently distributed directly for testing. It targets Android phone, tablet, Android Auto, and Android TV use, with one shared playback core and a growing set of device-specific interface refinements.
 
@@ -26,6 +37,16 @@ If Android warns that the app came from an unknown source, allow installation fr
 - Includes software DSP audio profiles with EQ, dynamics, route-based profile assignment, A/B bypass, meters, AutoEQ import, and room-measurement support
 - Supports Pulse recaps where the server/plugin stack exposes them
 - Supports Podcasts, Folders, AI Tags, and My Tags where the connected server exposes the required experimental endpoints
+
+## Coming Next (In Testing)
+
+These are built and being tested, and are not in the current download yet:
+
+- **More bit-perfect formats:** ALAC (Apple Lossless), WAV and AIFF. MP3, AAC, Opus and Vorbis can also play over direct USB (not bit-perfect) so a mixed queue never switches output.
+- **DAC hardware volume:** the volume keys and a Playing-screen slider set the DAC's own volume, so playback stays bit-perfect. Navigation prompts duck the DAC instead of the audio.
+- **Loudness levelling:** Track or Album ReplayGain, applied through the DAC's own volume over USB.
+- **Quality badges:** each song's format (for example FLAC 24/96), a tick on songs that will play bit-perfect on your DAC, a `Bit-perfect only` filter, and `24/96 · Bit-perfect` on the Playing screen.
+- **Playing screen:** lyrics (from your server, or LRCLIB when it has none), a spectrum and ambient visualiser, and a Now Playing home-screen widget.
 
 ## Current Release Highlights
 
