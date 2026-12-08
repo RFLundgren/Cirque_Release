@@ -30,13 +30,14 @@ Cirque now supports phone, tablet, Android Auto, and Android TV from one shared 
 22. [Queue, Shuffle, And Repeat](#queue-shuffle-and-repeat)
 23. [Download Network And Storage Settings](#download-network-and-storage-settings)
 24. [Streaming Quality](#streaming-quality)
-25. [Background Playback And System Controls](#background-playback-and-system-controls)
-26. [Bluetooth Audio](#bluetooth-audio)
-27. [Pulse](#pulse)
-28. [Donationware](#donationware)
-29. [Troubleshooting](#troubleshooting)
-30. [What Is Still Planned](#what-is-still-planned)
-31. [Project Tracking](#project-tracking)
+25. [Bit-Perfect USB Playback](#bit-perfect-usb-playback)
+26. [Background Playback And System Controls](#background-playback-and-system-controls)
+27. [Bluetooth Audio](#bluetooth-audio)
+28. [Pulse](#pulse)
+29. [Donationware](#donationware)
+30. [Troubleshooting](#troubleshooting)
+31. [What Is Still Planned](#what-is-still-planned)
+32. [Project Tracking](#project-tracking)
 
 ## Confirm You Are On The Right Build
 
@@ -54,14 +55,13 @@ Use this section after installing a new APK, especially if a feature appears to 
 ### Current release APK
 
 ```text
-downloads/cirque-0.1.161.apk
+downloads/cirque-0.1.198.apk
 ```
 
 ### Note
 
 - The old prototype used a different package. If Android still shows the old app, uninstall `com.navidromestreamer`.
-- The current release package is `com.cirque.music`.
-- Android Auto and Android TV are both supported, but the host device controls some final layout behaviour.
+- The current build is primarily phone-focused, with Android Auto and Android TV support also available for playback-focused testing.
 
 ## Before You Connect
 
@@ -251,11 +251,15 @@ Connection also includes automatic profile selection. You can choose which saved
 ### Settings pages
 
 - `Connection`: server profiles, address, port, username, password, test, save, and clear.
-- `Playback`: streaming mode and future playback options.
+- `Playback`: streaming mode and the `Bit-perfect USB` (Prefer direct USB DAC) switch.
 - `Offline & Downloads`: Offline Mode, download network protection, storage limit, and download location.
 - `Display`: Home shortcut chips, Downloads filter chips, AI Tags category visibility, theme, accent, and control-strip position.
 - `Future Features`: disabled placeholders for features that may be built later.
-- `About & Support`: version, package, current device support, and donationware links.
+- `Audio Profiles`: EQ and effect presets. Greyed out while `Bit-perfect USB` is on, because
+  processing would change the audio.
+- `About & Support`: version, package, current device support, licenses, and donationware links.
+- `Diagnostics`: troubleshooting logs, support bundles, and the USB DAC checks, probes and test
+  tone.
 
 ### Update the saved connection
 
@@ -611,6 +615,7 @@ Library Podcasts appears only when the connected server supports the Subsonic po
 - `Download to phone` saves the episode into Cirque's normal app-private offline storage on this device.
 - `Download episode on server` sends the server's podcast-download request. This is a server-side cache/download action, not the phone download itself.
 - `Add to playlist` appears when the server reports that the episode is already downloaded and usable as a normal playable item.
+- `Mark as listened` and `Mark as unplayed` update the current user's server-side episode state when the connected Navidrome build supports those endpoints.
 
 ### Episode status lines
 
@@ -619,6 +624,7 @@ Library Podcasts appears only when the connected server supports the Subsonic po
 - `Server: Downloaded` means the server reports the episode as downloaded and ready.
 - `Server: Stream only / not downloaded` means the server is exposing it as streamable content without a completed downloaded cache entry.
 - `Downloading to phone` and `Downloaded to phone` refer to Cirque's local offline copy on your device, separate from the server state.
+- Played 15 Jan 2026 appears when the server supplies a played timestamp for the current user. When available, Cirque also shows the episode play count. Episodes resume from the server bookmark when unfinished. Cirque reports progress while playing and also saves the position when you pause, leave playback, or close the app.
 
 ### Notes
 
@@ -812,6 +818,10 @@ Playing is the full playback control screen.
 - Album and playlist menus can download their tracks to Cirque's app-private Music downloads.
 - Playlist track menus can remove the selected track from the current playlist.
 - On Android TV, Playing includes a `Dark Screen` button that blanks the TV while music continues. Press any remote button or click/tap the screen to return to the normal Playing view.
+- On Android TV, the Playing screen keeps a dedicated footer mini-player with timing and progress, and the queue sits above it instead of scrolling underneath it.
+- On Android TV, starting playback from TV Home, TV Album Detail, TV Playlist Detail, or TV Artist Detail jumps straight to the Playing screen.
+- On Android TV, pressing Down from the mini-player returns focus to the currently playing queue row rather than the first row in the queue.
+- On Android TV, `Exit` closes Cirque without intentionally clearing the saved queue, so resume can still work when the app is opened again later.
 
 ## Queue, Shuffle, And Repeat
 
@@ -920,6 +930,9 @@ Useful for:
 
 Transcoding may increase startup delay because the server may need to convert the file.
 
+Bit-perfect USB needs `Original`: transcoded MP3 streams are never sent bit-perfect and use
+standard playback.
+
 ### How to change streaming mode
 
 1. Open `Settings`.
@@ -927,6 +940,80 @@ Transcoding may increase startup delay because the server may need to convert th
 3. Find `Streaming`.
 4. Tap `Original` or `Transcode MP3`.
 5. Confirm the active button is highlighted and says `Active`.
+
+## Bit-Perfect USB Playback
+
+With a compatible USB DAC, Cirque can play original FLAC streams and downloaded FLAC files
+straight to the DAC, bypassing Android's mixer, so the DAC receives the file's exact samples. It
+is opt-in.
+
+1. Connect the USB DAC to the phone with its normal adapter or powered hub.
+2. Open `Settings` then `Playback`, and enable `Prefer direct USB DAC` under `Bit-perfect USB`.
+3. Play a stereo FLAC: an original-quality stream (`Original` streaming mode) or a downloaded
+   FLAC, including offline. The first time, allow the
+   Android USB prompt. The player shows `Preparing Direct USB`, then the format and `Direct USB`.
+   Pressing pause or skipping while it says `Preparing` also stays on direct USB.
+4. Use the controls as usual. Play and pause keep the DAC connection open. Next, previous,
+   picking a song and seeking (dragging the progress bar) all stay on direct USB. Previous more
+   than 3 seconds into a song restarts it. The notification, lock screen and Android Auto show
+   the real playing/paused state and position.
+5. Albums play gaplessly, and the song shown changes when the new song is actually heard. The DAC connection is only re-opened when the next song has a different
+   sample rate or bit depth, after the current song has finished playing.
+
+How it behaves:
+
+- Audio profiles (EQ, compressor, crossfeed and the other effects) are off while `Prefer direct
+  USB DAC` is on, because any processing would change the audio. This also applies to songs that
+  fall back to standard playback.
+- Phone calls pause direct USB and it resumes afterwards; another music app starting pauses it
+  (and it stays paused); navigation prompts briefly lower the volume (the output is bit-perfect again as soon as
+  the prompt ends).
+- Unplugging the DAC stops direct USB without playing anything through the phone speaker.
+- After the app restarts, pressing play resumes over direct USB at the saved position.
+- Plays over direct USB are scrobbled, and "sleep after this track" works the same as on
+  standard playback.
+- Streams and downloads can be mixed in one queue and share the same USB session. If a
+  downloaded file has gone missing, Cirque plays the original file from the server instead when
+  it is reachable.
+- Songs that are not eligible (transcoded MP3, non-FLAC downloads, mono or unusual bit depths)
+  play through standard Android playback instead, and a later eligible song returns to direct USB. If a FLAC cannot start on the DAC,
+  Cirque reports `Direct USB unavailable` rather than switching that FLAC to the speaker.
+- Bluetooth, Android Auto audio output and the phone speaker are not part of this route.
+- The player shows the format actually sent to the DAC, for example `FLAC 24-bit / 96.0 kHz • Direct USB`.
+- About ten seconds of audio is buffered, so a slow start of the next streamed song does not
+  cause a gap. If the connection drops (for example after a long pause), Cirque reconnects and
+  continues from the same point instead of restarting the song.
+
+### Checking that playback is bit-perfect
+
+Every FLAC song that plays over direct USB from its start to its end is checked while it plays:
+Cirque fingerprints exactly what it sends to the DAC and compares it with the fingerprint stored
+inside the FLAC file. To see the results:
+
+1. Open `Settings` > `Diagnostics` and scroll to `USB DAC`.
+2. Tap `Bit-perfect check`.
+3. Each finished song is listed as `BIT-PERFECT`, with its format and length. Songs you seeked in
+   or started part-way through are not listed, because only a whole song can be compared.
+
+If a FLAC file has no stored fingerprint, the check downloads the same file again and decodes it
+with Android's own FLAC decoder, then compares the two (shown as `cross-checked with Android's own
+FLAC decoder`). It checks the three newest such songs each time. The check also shows the current
+USB session's underrun count, which should stay at 0, and a summary of the last session that
+closed. If you have a downloaded FLAC, it also checks that file directly.
+
+### USB DAC diagnostics
+
+`Settings` > `Diagnostics` > `USB DAC` also has:
+
+- `Refresh USB DAC check` and `Read USB DAC formats`: detection and format inspection. Run
+  `Read USB DAC formats` once to grant Cirque USB access.
+- `USB test tone`: 10 seconds of a quiet 1 kHz tone at 44.1 kHz/16-bit, 48 kHz/16-bit and
+  96 kHz/24-bit. Stop playback and turn the volume down first.
+- `USB 20x open/close`: opens and closes the USB connection 20 times with a short tone.
+- Control-interface and playback-alternate probes, and `Play current Navidrome FLAC over USB DAC`.
+
+If the player says `Direct USB unavailable`, enable diagnostics there and look for the `usb-dac`
+entries.
 
 ## Background Playback And System Controls
 
@@ -941,6 +1028,14 @@ Cirque uses a Media3 service-backed player. This allows playback to continue out
 5. Lock the phone and check lock-screen controls.
 6. Try play, pause, next, and previous from system controls.
 7. Disconnect headphones or Bluetooth and confirm playback pauses.
+
+### During Bit-perfect USB playback
+
+- The notification, lock screen and Android Auto show the real playing or paused state and the
+  USB position. Play, pause, seek, next and previous all stay on direct USB.
+- Phone calls pause direct USB and it resumes afterwards. Another music app starting pauses it.
+  Navigation prompts briefly lower its volume.
+- Unplugging the DAC stops direct USB without playing through the phone speaker.
 
 ### Android Auto artwork
 
@@ -1001,7 +1096,7 @@ Current Cirque Pulse cards can include:
 
 ### Podcast and tag insight behavior
 
-Podcast, podcast player, daypart, source/origin/playback-mode, source/content, AI tag, and My Tag cards are conditional. They appear only when the Pulse snapshot contains the relevant fields. If you run an older Pulse plugin, these cards remain hidden rather than showing blank sections. Cirque now sends lightweight playback-attribution hints on music scrobbles: `nd_source` for Phone, Android Auto, Android TV, or Tablet; `nd_origin` for album, artist, playlist, search, smart mix, queue, or radio starts; and `nd_playback_mode` for streamed versus downloaded playback. Remote podcast episode streams append `nd_source` to the stream URL. Standard Navidrome ignores these extra values; navidrome-experimental `develop` and a compatible Pulse plugin must read them before source, origin, or playback-mode cards can show. These newer Pulse attribution cards are not available in the current `stable` navidrome-experimental channel.
+Podcast, podcast player, daypart, source/origin/playback-mode, source/content, AI tag, and My Tag cards are conditional. They appear only when the Pulse snapshot contains the relevant fields. If you run an older Pulse plugin, these cards remain hidden rather than showing blank sections. Cirque now sends lightweight playback-attribution hints on music scrobbles: `nd_source` for Phone, Android Auto, Android TV, or Tablet; `nd_origin` for album, artist, playlist, search, smart mix, queue, or radio starts; and `nd_playback_mode` for streamed versus downloaded playback. Remote podcast episode streams append `nd_source` to the stream URL. Standard Navidrome ignores these extra values; navidrome-experimental `develop` and a compatible Pulse plugin must read them before source, origin, or playback-mode cards can show. These newer Pulse attribution cards are not available in the current `stable` navidrome-experimental channel. Pulse Story is no longer just the lightweight companion to Overview: the story cards now carry richer stats and narrative context for time, sessions, streaks, genres, sources, and the final recap chapter.
 
 Podcast Listening compares podcast time with total listening time, shows episode count, formats podcast minutes as hours/minutes, lists top podcast channels, can show podcast players such as Car, Phone, or Desktop, and can show podcast listening by time of day when the plugin provides those counts.
 
@@ -1110,6 +1205,7 @@ Phone work still planned:
 
 - Friendlier error messages.
 - Notification and lock-screen polish.
+- Bit-perfect USB for formats other than stereo 16/24/32-bit FLAC.
 - Release packaging.
 - Podcast settings are still not built yet:
   - newest episodes count
@@ -1124,7 +1220,7 @@ Future device work:
 
 - Tablet-specific layouts.
 - Android Auto expansion for Podcasts and Folders.
-- Android TV polish and broader large-screen refinement.
+- Android TV still has ongoing real-hardware polish work around focus edge cases and visual-density tuning, but the main TV shell, Home, Library, Playing, setup transfer, and TV detail actions are now in place.
 
 ## Project Tracking
 

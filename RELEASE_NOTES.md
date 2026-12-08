@@ -1,5 +1,32 @@
 # Cirque Release Notes
 
+## 0.1.198
+
+This release adds bit-perfect USB DAC playback and brings the public APK up to date with everything since 0.1.161.
+
+### Bit-Perfect USB DAC Playback (new)
+
+- Opt-in in `Settings` > `Playback` > `Bit-perfect USB`. Original FLAC streams and downloaded FLAC files go straight to a compatible USB DAC, bypassing Android's mixer, so the DAC receives the file's exact samples (stereo 16, 24 and 32-bit).
+- Cirque's own USB transport and FLAC decoding, written from scratch. No GPL code is included.
+- One USB session across songs, re-opened only when the sample rate or bit depth changes. Albums play gaplessly, and the song shown changes when you actually hear it.
+- Play, pause, seek, next, previous (the 3-second rule), notification, lock screen and Android Auto controls all work on the USB route. Calls pause it, navigation prompts briefly lower it, and unplugging the DAC stops it cleanly without falling back to the phone speaker.
+- About ten seconds of buffering. A connection that drops after a long pause reconnects and carries on from the same point.
+- The player shows the format actually sent to the DAC, for example `FLAC 24-bit / 96.0 kHz • Direct USB`.
+- Built-in proof: `Settings` > `Diagnostics` > `Bit-perfect check` lists every song played over USB from start to end as `BIT-PERFECT` after comparing what was sent with the FLAC's own fingerprint (or with Android's FLAC decoder when the file has none). It also shows the USB underrun count.
+- Streams and downloads can be mixed in one queue. Songs that cannot go bit-perfect (MP3, transcodes) use standard playback, and the next FLAC returns to USB.
+- Audio Profiles are switched off while bit-perfect USB is on, because any processing would change the samples.
+- Tested on a FiiO BTR17 at 44.1/16, 48/16 and 96/24, including unplugging, rapid skipping, long pauses and multi-hour playback.
+
+### Podcasts And Pulse
+
+- Pulse now has a Podcast Story page and individual episode details, downloaded podcast plays count toward Pulse, and Listening Style reflects real data.
+- Podcast played status, listened state, resume and completion reporting were improved.
+
+### Android Auto And Downloads
+
+- Android Auto compact artwork is more reliable, and stale sources recover automatically.
+- Active playlist rows in Downloads line up correctly.
+- Sleep Timer's End of current track also works during bit-perfect USB playback.
 ## 0.1.161
 
 This release refreshes the public APK in the `Cirque_Release` repository and brings the distribution docs back into line with the actual current app.
