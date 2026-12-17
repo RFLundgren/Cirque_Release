@@ -28,19 +28,22 @@ Cirque now supports phone, tablet, Android Auto, and Android TV from one shared 
 20. [Mini-Player](#mini-player)
 21. [Playing Screen](#playing-screen)
 22. [Queue, Shuffle, And Repeat](#queue-shuffle-and-repeat)
-23. [Download Network And Storage Settings](#download-network-and-storage-settings)
-24. [Streaming Quality](#streaming-quality)
-25. [Bit-Perfect USB Playback](#bit-perfect-usb-playback)
-26. [Loudness Levelling](#loudness-levelling)
-27. [Audio Quality Badges](#audio-quality-badges)
-28. [Background Playback And System Controls](#background-playback-and-system-controls)
-29. [Bluetooth Audio](#bluetooth-audio)
-30. [Pulse](#pulse)
-31. [Donationware](#donationware)
-32. [Troubleshooting](#troubleshooting)
-33. [Privacy And Online Lookups](#privacy-and-online-lookups)
-34. [What Is Still Planned](#what-is-still-planned)
-35. [Project Tracking](#project-tracking)
+23. [Radio](#radio)
+24. [Internet Radio Stations](#internet-radio-stations)
+25. [Download Network And Storage Settings](#download-network-and-storage-settings)
+26. [Streaming Quality](#streaming-quality)
+27. [Bit-Perfect USB Playback](#bit-perfect-usb-playback)
+28. [Loudness Levelling](#loudness-levelling)
+29. [Audio Quality Badges](#audio-quality-badges)
+30. [Background Playback And System Controls](#background-playback-and-system-controls)
+31. [Bluetooth Audio](#bluetooth-audio)
+32. [Pulse](#pulse)
+33. [Donationware](#donationware)
+34. [Troubleshooting](#troubleshooting)
+35. [Privacy And Online Lookups](#privacy-and-online-lookups)
+36. [Glossary](#glossary)
+37. [What Is Still Planned](#what-is-still-planned)
+38. [Project Tracking](#project-tracking)
 
 ## Confirm You Are On The Right Build
 
@@ -55,10 +58,10 @@ Use this section after installing a new APK, especially if a feature appears to 
 5. Confirm the package is `com.cirque.music`.
 6. Confirm the version shown in About matches the newest APK you installed.
 
-### Current release APK
+### Current release APK (when built from source)
 
 ```text
-downloads/cirque-0.1.205.apk
+app/build/outputs/apk/release/cirque-release.apk
 ```
 
 ### Note
@@ -451,6 +454,23 @@ Library Playlists loads your Navidrome playlists and opens a playlist detail scr
 - Playlists remembers its own List/Grid setting.
 - Use the vertical three-dot menu on a playlist track to add it to another playlist or remove it from the current playlist.
 
+### Playlist groups
+
+On a Navidrome Experimental server that has playlist groups, Library > Playlists shows your playlists in collapsible groups, then `Not in a group`, then `Shared with me` for other people's playlists.
+
+1. Tap a group name to open or close it. Your choice is remembered. Turn the `Grouped` chip off for one plain list. The search box also matches group names.
+2. To file a playlist, tap its three-dot menu (in Library or inside the playlist), choose `Move to group...`, type or pick a group and tap `Move`. `No group` takes it out of its group.
+3. Saving the queue, an artist, genre or favourites mix, a Smart Mix, or creating a playlist from Add to playlist has a `Group` box. A saved queue starts in `Queues`, an artist mix in `Radio` and a genre mix in `Genres`; change them under `Settings` > `Playlist Groups`.
+
+Groups belong to the playlist's owner. Playlists shared with you stay in `Shared with me` and ignore their group. A group name can be up to 100 characters and cannot contain `/`. Plugins that build playlists (AI Mood Playlists and AI Daily Mixes, 0.4.0 or later) file new playlists in a group but never move one you have re-filed. Nothing changes on a server without playlist groups.
+
+### Clear a playlist
+
+1. Open the playlist and tap `Clear` (or, in Library, open the playlist's three-dot menu and choose `Clear All Songs...`).
+2. Tap `Yes, Clear` to confirm.
+
+Every song is removed from the playlist on your server. The playlist and its name stay. This can't be undone. Only playlists you own can be changed; if the server refuses, Cirque shows the server's message. The playlist reloads afterwards.
+
 ### If playlists do not appear
 
 1. Confirm playlists exist in Navidrome for the same user account.
@@ -797,6 +817,11 @@ The mini-player is the compact control bar at the bottom of the app.
 - The mini-player shows artwork, title, subtitle, loading state, and progress when available.
 - It avoids showing raw server URLs in normal connected state.
 
+### Lyrics button
+
+When lyrics are on (`Settings` > `Display`), the mini-player has a `Lyrics` button. It opens
+Playing with the Lyrics panel open and scrolled into view. It is phone-only, like lyrics.
+
 ## Playing Screen
 
 Playing is the full playback control screen.
@@ -814,6 +839,14 @@ Playing is the full playback control screen.
 9. Scroll to `Up Next` to work with the queue.
 10. Check the quality badge under the song title to see whether playback is bit-perfect,
     converted or transcoded. See [Audio Quality Badges](#audio-quality-badges).
+
+### About the artist
+
+Tap the artist's name under the song title (on Android TV, the `Artist` button) to see the
+artist's photo and biography without leaving the song. `Go to artist page` opens their page, and
+Back returns to Playing. `Close`, Back or a tap outside closes the popup. The biography comes from
+your server, which usually gets it from Last.fm; if it has none, the popup says so. Playback and
+the queue are not touched.
 
 ### Visualiser
 
@@ -834,8 +867,12 @@ Playing is the full playback control screen.
   changed. Lyrics embedded in a file or in a `.lrc` beside it appear once Navidrome has them.
 - If the server has none, Cirque asks LRCLIB (lrclib.net), a free lyrics database, sending only
   the song's title, artist, album and length.
-- Timed lyrics scroll with the song and highlight the current line. Tap a line to jump there.
-  Untimed lyrics are shown as plain text.
+- Timed lyrics scroll with the song and highlight the current line: it is larger, bold and in the
+  accent colour, lines already sung are dimmed, and lines still to come are a little brighter, as in
+  Cirque Desktop. Tap a line to jump there. Untimed lyrics are shown as plain text.
+- Scroll the lyrics yourself to read ahead or back: following pauses, and 4 seconds after you
+  stop scrolling the panel glides back to the current line. Tapping a line, or coming back to
+  Playing, follows again at once.
 - Results, including "no lyrics found", are kept on the phone so each song is looked up once.
   `Look again` asks again.
 - To remove the panel completely, tap `Hide lyrics` in `Settings` > `Display`. With lyrics off,
@@ -876,6 +913,23 @@ The `Up Next` queue appears on the Playing screen.
 
 If you remove the only remaining item, playback stops and the queue is cleared.
 
+### Clear the queue
+
+1. Open `Playing` and scroll to `Up Next`.
+2. Tap `Clear` (on Android TV, use the buttons above the queue).
+3. Choose `Clear Queue` to remove everything and stop playback, or `Clear All But Current Song` to keep only the song playing (it carries on).
+
+`Clear Queue` saves the empty queue, so it does not come back the next time Cirque starts. Clearing the queue only changes this device; it never changes a playlist on your server.
+
+### Cirque remembers the song and position
+
+If you close Cirque, Android stops it in the background, or the phone restarts, Cirque comes back on the same song at the same point, paused, with your queue, shuffle and repeat settings. Press play to carry on. The first time the song plays again, a short message says where it picked up, for example "Carrying on from 2:41, where you left off."
+
+- It never jumps back to the first song of the queue, whether the song was playing or paused when Cirque stopped.
+- A song you had only just started (under 3 seconds), or had nearly finished, starts from the beginning.
+- If the whole queue had finished, it starts again from the first song.
+- Podcast episodes keep using their server bookmark.
+
 ### Save queue as playlist
 
 1. Start playback from an album, playlist, search result, Songs, or Favorites.
@@ -885,7 +939,7 @@ If you remove the only remaining item, playback stops and the queue is cleared.
 5. Tap `Save Queue as Playlist`.
 6. Wait for the success or error message.
 
-The saved playlist is created on the connected Navidrome server for the current account.
+The saved playlist is created on the connected Navidrome server for the current account. Internet radio stations in the queue are left out; if the queue holds only stations, Cirque says `Radio stations can't be saved in a playlist.`
 
 ### Shuffle
 
@@ -905,6 +959,57 @@ The saved playlist is created on the connected Navidrome server for the current 
 ### Queue restore
 
 Cirque saves queue items, current index, approximate position, shuffle, and repeat. If playback is recreated, Cirque restores the queue. Position restore is approximate because it is saved periodically.
+
+## Radio
+
+Artist Radio and Song Radio build a queue of up to 100 songs from your own library: the artist's songs mixed with songs by similar artists. Starting a radio replaces the current queue.
+
+### How to use it
+
+1. Artist Radio: open an artist's page and tap `Artist Radio`, or choose `Artist Radio` from an artist's menu in Library.
+2. Song Radio: open the menu (three dots) on any song row, in Songs, Search, an album, a playlist or an artist's top tracks, and choose `Song Radio`. That song plays first.
+3. Wait for it to start. You can leave the screen while it loads. `Up Next` then shows the queue as `<artist> Radio` or `<song> Radio`.
+
+### How it works
+
+- Navidrome works out which artists are similar using Last.fm-style similar-artist data that it looks up itself. Cirque only asks your server; it does not contact any other service for radio.
+- The first radio for an artist can take up to a minute while your server looks up similar artists online. Later radios for the same artist start quickly.
+- If your server has fewer than 10 similar songs, the radio adds more of the artist's own songs, shuffled, and says so. If the server takes longer than 90 seconds, the radio plays the artist's own songs instead.
+- Starting another radio while one is loading replaces the first one.
+- Radio needs your server, so it is hidden in Offline Mode.
+- On Android TV, `Artist Radio` is on the artist page.
+
+### If radio only plays one artist
+
+Your server has no similar-artist data for that artist. Navidrome needs a Last.fm API key (`ND_LASTFM_APIKEY`) or another similar-artist source configured, and the similar artists must be in your library.
+
+Artist Radio and Song Radio are mixes of your own songs. They are not the same as the internet radio stations on the Radios tab; see [Internet Radio Stations](#internet-radio-stations).
+
+## Internet Radio Stations
+
+The `Radios` tab plays the internet radio stations saved on your server: live streams from the stations' own servers.
+
+### How to use it
+
+1. Add stations on the server: in Navidrome's web interface, open `Radios` and add each station's stream URL (and, if you like, its home page).
+2. Open the `Radios` tab ("Internet radio stations saved on your server"). Each card shows the station's artwork (or a letter), its name and the stream's host name.
+3. Tap a card or its `Play` button. The station playing now has an accent border.
+4. Tap `Website` to open the station's home page (shown only when it has one).
+5. Use Next and Previous (in Cirque, the notification, headphone buttons or Android Auto) to change station.
+6. Tap `Refresh` to reload the list from the server.
+
+### How it works
+
+- The Radios tab only appears when your server lists at least one station. Cirque checks whenever it connects and when you switch server, so a server without stations never shows an empty page.
+- If `Refresh` finds no stations left, the tab is hidden and Cirque goes to Home. A hidden tab can't be refreshed: stations added later appear the next time Cirque connects or restarts.
+- Playing a station replaces the queue with every station on the page, in the same order, titled `Internet radio`.
+- Stations are live: Playing shows `LIVE` instead of the time left, the seek bar is off and seeking is ignored everywhere. Elapsed time still counts up.
+- Pause then Play reconnects, so you hear the station live.
+- If a station stops sending audio, Cirque stays on it and says `The station stopped sending audio. Press Play to reconnect.` It does not move on by itself.
+- Stations always play through standard playback (never Bit-perfect USB), and never come back at a saved position after a restart.
+- Stations play from their own address, not through your server. Links ending in `.pls`, `.m3u` or `.asx` are read for their first stream; `.m3u8` (HLS) plays directly.
+- Stations are not scrobbled or added to Recently played, have no lyrics or artist page, and can't be favourited, skip-marked, downloaded or saved in a playlist.
+- Radio stations need an internet connection, so they do not play in Offline Mode.
 
 ## Download Network And Storage Settings
 
@@ -1025,8 +1130,9 @@ How it behaves:
   [Audio Quality Badges](#audio-quality-badges). The mini-player shows the format sent to the
   DAC, for example `FLAC 24-bit / 96.0 kHz • Direct USB`.
 - About ten seconds of audio is buffered, so a slow start of the next streamed song does not
-  cause a gap. If the connection drops (for example after a long pause), Cirque reconnects and
-  continues from the same point instead of restarting the song.
+  cause a gap. If the connection drops (for example after a long pause or a Wi-Fi blip), Cirque
+  reconnects and continues from the same point instead of restarting the song, trying up to five
+  times with growing waits (about 15 seconds in all).
 
 ### DAC volume
 
@@ -1096,6 +1202,22 @@ closed. If you have a downloaded FLAC, it also checks that file directly.
 
 If the player says `Direct USB unavailable`, enable diagnostics there and look for the `usb-dac`
 entries.
+
+### Music breaks up or keeps pausing
+
+The buffer covers a short dip in the connection, but not one that is slower than the song all the
+time. A 24/96 FLAC needs about 350 KB/s and a CD-quality FLAC about 110 KB/s. The diagnostics log
+has one `Audio dropout` line per dropout, with the buffer level, the download speed and what the
+song needs, and a `Stream connection lost` line for each reconnect. On a slow link, download the
+album first, move closer to the Wi-Fi router, or use `Transcode MP3`.
+
+The song position comes from the music the DAC has actually played, so during a dropout it waits
+for the music: the seek bar, the lyrics and the point Cirque resumes from stay in step with what
+you hear.
+
+If direct USB cannot carry on to the next song (for example the DAC will not switch to its sample
+rate), that song plays through standard playback instead of the queue stopping; the route under
+the title says which. With no USB DAC plugged in, Cirque does not try direct USB at all.
 
 ## Loudness Levelling
 
@@ -1390,6 +1512,21 @@ If Offline Mode is enabled, Library intentionally opens to Downloads and does no
 3. Check the song's title and artist tags, then tap `Look again`. A no-match result is kept for
    a week before Cirque asks again by itself.
 
+### Radio only plays one artist
+
+1. Radio uses your server's similar-artist data. With none, the radio fills up with the artist's own songs and says so.
+2. Ask whoever runs your Navidrome server to set up a Last.fm API key (`ND_LASTFM_APIKEY`) or another similar-artist source.
+3. Similar artists only play if they are in your library.
+4. If the first radio for an artist took longer than 90 seconds, try again later.
+
+### A radio station won't play
+
+1. Try the station's stream URL in a browser or VLC. If it does not play there either, the station is down or has moved: update it under `Radios` in Navidrome.
+2. Turn off Offline Mode in `Settings` > `Offline & Downloads`.
+3. If the station stopped with `Press Play to reconnect`, press Play.
+4. If the Radios tab is missing, save at least one station under `Radios` in Navidrome, then reconnect or restart Cirque.
+5. Some stations only stream to certain countries (geo-blocked).
+
 ### Artwork does not appear
 
 1. Confirm artwork appears in Navidrome.
@@ -1406,7 +1543,23 @@ If Offline Mode is enabled, Library intentionally opens to Downloads and does no
   `Settings` > `Display`.
 - AutoEQ import downloads headphone correction profiles from the AutoEQ project on GitHub, only
   when you use it.
+- Artist Radio and Song Radio only ask your server. Your server may look up similar artists
+  online (for example on Last.fm) using its own settings; Cirque contacts no new service.
+- Internet radio stations play straight from each station's own server (not through Navidrome), so
+  that server sees your IP address, as with any web radio player. Nothing is contacted until you
+  play a station.
 - Donation links open Stripe-hosted checkout pages in your browser.
+
+## Glossary
+
+- **Internet radio station (Radios):** a live web radio stream saved on your server (in Navidrome, under Radios). Plays from the station's own server on the Radios tab.
+- **Artist Radio / Song Radio:** a queue of up to 100 songs from your own library, built from an artist or a song and similar artists.
+- **Up Next (queue):** what plays next on this device. Clearing it never changes a playlist on your server.
+- **Playlist:** a list of songs saved on your server, shared with your other devices and apps.
+- **Smart Mix:** a queue or playlist generated from rules such as genre, artist, decade or favourites.
+- **Bit-perfect:** the DAC receives the music file's exact samples, untouched by Android or Cirque.
+- **Offline Mode:** Cirque plays only what is downloaded and does not contact your server.
+- **Scrobble:** a note to your server that you played a song, used for play counts and Pulse.
 
 ## What Is Still Planned
 

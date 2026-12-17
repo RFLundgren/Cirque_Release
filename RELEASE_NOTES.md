@@ -1,5 +1,43 @@
 # Cirque Release Notes
 
+## 0.1.218
+
+This release adds internet radio stations, Artist Radio and Song Radio, playlist groups and a set of lyrics, resume and direct-USB improvements since 0.1.205. It has not been through the same long hardware testing as 0.1.205's FLAC bit-perfect playback, so please report anything odd.
+
+### Playlist Groups
+
+- On a Navidrome Experimental server that has playlist groups, `Library` > `Playlists` shows your playlists in collapsible groups with a count, then `Not in a group`, then `Shared with me` for other people's playlists. A `Grouped` switch turns it off, your open and closed choices are remembered, and the search box also matches group names.
+- Choose `Move to group...` on a playlist (the three-dot menu in Library or inside the playlist) to file it, or `No group` to take it out. The box suggests the groups you already have.
+- Saving the queue, an artist, genre or favourites mix, a Smart Mix, or creating a playlist from `Add to playlist` has a `Group` box. A saved queue starts in `Queues`, an artist mix in `Radio` and a genre mix in `Genres`; change these in `Settings` > `Playlist Groups`.
+- Plugins such as AI Mood Playlists and AI Daily Mixes (0.4.0 or later) file their playlists in a group too, and keep a playlist in whichever group you move it to. Nothing changes on other servers: no group options appear.
+
+### Internet Radio Stations
+
+- A `Radios` tab plays the internet radio stations saved on your server (in Navidrome, under Radios in its web interface). It only appears when your server has stations. Each station shows its artwork, name and stream host, with Play and Website buttons; Next and Previous change station.
+- Stations play live from their own address (`.pls`, `.m3u` and `.asx` links are followed). The Playing screen shows LIVE, seeking is off, and a station that drops stays put with `Press Play to reconnect`. Stations always use standard playback, are not scrobbled and have no lyrics or favourites.
+
+### Radio, Queue And Playlists
+
+- **Artist Radio and Song Radio:** start a mix from an artist or a song, like the Radio button in Navidrome's web player.
+- **Clear the queue or a playlist:** `Up Next` has a `Clear` menu with `Clear Queue` and `Clear All But Current Song`. Playlists you own can be emptied with `Clear` (or `Clear All Songs...` in Library); the playlist and its name stay on your server. This can't be undone.
+- **Resume where you left off:** Cirque picks up the song you were on after a restart.
+
+### Playing Screen And Lyrics
+
+- **About the artist:** tap the artist's name on the Playing screen for their photo and biography, with a `Go to artist page` button. On Android TV use the new `Artist` button.
+- **Lyrics:** a `Lyrics` button on the mini-player opens the Playing screen with lyrics in view. Scrolling the lyrics yourself no longer fights the panel, and the line being sung is larger, bold and in the accent colour, with lines already sung dimmed.
+
+### Direct USB
+
+- **Queue keeps playing:** fixed the queue stopping after each song (seen with Artist Radio and downloaded songs) when Bit-perfect USB is on. With no DAC plugged in Cirque no longer tries direct USB, and a song direct USB cannot carry on to plays on standard playback instead of waiting for you to press play.
+- **Steadier streaming:** a dropped connection mid-song now reconnects up to five times over about 15 seconds instead of three times in 3 seconds. Each dropout and reconnect adds a line to the diagnostics log.
+- **True position:** the song position comes from the audio the DAC has actually played, so the seek bar, lyrics highlight and resume point stay in step with what you hear.
+
+### Help, Privacy And Builds
+
+- New Help sections for Internet Radio Stations, Playlist Groups and a Glossary, plus troubleshooters for a radio station that won't play and for music that breaks up over direct USB. The privacy policy now covers internet radio and Artist Radio.
+- The Android TV launcher banner was added. A Google Play build with no donation links now exists alongside this GitHub APK; the two share the same app ID and signing key.
+
 ## 0.1.205
 
 This release builds on 0.1.198's bit-perfect USB playback with more formats, DAC hardware volume, loudness levelling and quality badges, and adds lyrics, a visualiser and a home-screen widget.

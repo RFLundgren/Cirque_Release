@@ -19,8 +19,8 @@ Cirque is closed-source and currently distributed directly for testing. It targe
 
 ## Current Download
 
-- APK: [downloads/cirque-0.1.205.apk](downloads/cirque-0.1.205.apk)
-- Version: `0.1.205`
+- APK: [downloads/cirque-0.1.218.apk](downloads/cirque-0.1.218.apk)
+- Version: `0.1.218`
 - Package: `com.cirque.music`
 - Build type: signed release APK
 - Minimum Android version: Android 8.0 / API 26
@@ -37,11 +37,27 @@ If Android warns that the app came from an unknown source, allow installation fr
 - Includes Android TV support with a dedicated D-pad interface, TV Home, TV Library, TV Playing, QR-based phone-to-TV profile transfer, TV Pulse, and a dark listening screen
 - Plays FLAC, ALAC, WAV and AIFF bit-perfect to a USB DAC, bypassing Android's mixer, with a built-in check that proves each FLAC arrived unchanged
 - Shows lyrics on the Playing screen (from your server, or LRCLIB when it has none), a spectrum and ambient visualiser, and a Now Playing home-screen widget
+- Plays the internet radio stations saved on your Navidrome server, with Artist Radio and Song Radio and a biography popup for the playing artist
+- Sorts playlists into collapsible groups on a Navidrome Experimental server that has playlist groups, and files saved queues, mixes and plugin playlists in groups for you
 - Includes software DSP audio profiles with EQ, dynamics, route-based profile assignment, A/B bypass, meters, AutoEQ import, and room-measurement support
 - Supports Pulse recaps where the server/plugin stack exposes them
 - Supports Podcasts, Folders, AI Tags, and My Tags where the connected server exposes the required experimental endpoints
 
 ## Current Release Highlights
+
+Version `0.1.218` adds internet radio, Artist and Song Radio, playlist groups and a run of lyrics and direct-USB fixes since 0.1.205:
+
+- **Internet radio stations:** a Radios tab plays the stations saved on your Navidrome server, live, with Next and Previous to change station.
+- **Artist Radio and Song Radio:** start a mix from an artist or song, like the Radio button in Navidrome's web player.
+- **Playlist groups:** on a Navidrome Experimental server that has them, Library > Playlists shows collapsible groups, a Group box appears when you save a queue or mix, and Move to group files a playlist. Nothing changes on other servers.
+- **Queue and playlists:** Clear Queue, Clear All But Current Song, and Clear All Songs for a playlist you own.
+- **Lyrics and artist:** a Lyrics button on the mini-player, steadier lyrics scrolling, a Windows-style highlighted line, and a popup with the artist's photo and biography from the Playing screen.
+- **Direct USB:** the queue keeps playing between songs, the song position follows the audio the DAC has actually played, and a dropped connection reconnects instead of ending the song.
+- **Resume:** Cirque picks up the song you were on after a restart.
+
+See [RELEASE_NOTES.md](RELEASE_NOTES.md) for details.
+
+### Previously, in 0.1.205
 
 Version `0.1.205` builds on the bit-perfect playback of 0.1.198:
 
