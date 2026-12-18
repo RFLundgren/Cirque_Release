@@ -19,8 +19,8 @@ Cirque is closed-source and currently distributed directly for testing. It targe
 
 ## Current Download
 
-- APK: [downloads/cirque-0.1.218.apk](downloads/cirque-0.1.218.apk)
-- Version: `0.1.218`
+- APK: [downloads/cirque-0.1.219.apk](downloads/cirque-0.1.219.apk)
+- Version: `0.1.219`
 - Package: `com.cirque.music`
 - Build type: signed release APK
 - Minimum Android version: Android 8.0 / API 26
@@ -38,12 +38,25 @@ If Android warns that the app came from an unknown source, allow installation fr
 - Plays FLAC, ALAC, WAV and AIFF bit-perfect to a USB DAC, bypassing Android's mixer, with a built-in check that proves each FLAC arrived unchanged
 - Shows lyrics on the Playing screen (from your server, or LRCLIB when it has none), a spectrum and ambient visualiser, and a Now Playing home-screen widget
 - Plays the internet radio stations saved on your Navidrome server, with Artist Radio and Song Radio and a biography popup for the playing artist
+- Carries on listening across your devices with Cirque Connect: resume the queue another device left, or send what is playing to your TV or PC
+- Shows new and missing albums from your artists with the New Releases server plugin
 - Sorts playlists into collapsible groups on a Navidrome Experimental server that has playlist groups, and files saved queues, mixes and plugin playlists in groups for you
 - Includes software DSP audio profiles with EQ, dynamics, route-based profile assignment, A/B bypass, meters, AutoEQ import, and room-measurement support
 - Supports Pulse recaps where the server/plugin stack exposes them
 - Supports Podcasts, Folders, AI Tags, and My Tags where the connected server exposes the required experimental endpoints
 
 ## Current Release Highlights
+
+Version `0.1.219` adds Cirque Connect, New Releases and album tiles in Recently Played:
+
+- **Resume on another device:** Cirque saves your queue and position to your server, and offers `Resume from` on your other devices. Works on any Navidrome server.
+- **Continue on another device:** on a Navidrome Experimental server with Cirque Connect, send what's playing from Now Playing to another device that has Cirque open.
+- **New Releases:** with the New Releases plugin on your server, `New from your artists` on Home and `Missing albums` on artist pages.
+- **Recently Played:** songs played in a row from one album fold into one album tile.
+
+See [RELEASE_NOTES.md](RELEASE_NOTES.md) for details.
+
+### Previously, in 0.1.218
 
 Version `0.1.218` adds internet radio, Artist and Song Radio, playlist groups and a run of lyrics and direct-USB fixes since 0.1.205:
 
@@ -54,8 +67,6 @@ Version `0.1.218` adds internet radio, Artist and Song Radio, playlist groups an
 - **Lyrics and artist:** a Lyrics button on the mini-player, steadier lyrics scrolling, a Windows-style highlighted line, and a popup with the artist's photo and biography from the Playing screen.
 - **Direct USB:** the queue keeps playing between songs, the song position follows the audio the DAC has actually played, and a dropped connection reconnects instead of ending the song.
 - **Resume:** Cirque picks up the song you were on after a restart.
-
-See [RELEASE_NOTES.md](RELEASE_NOTES.md) for details.
 
 ### Previously, in 0.1.205
 

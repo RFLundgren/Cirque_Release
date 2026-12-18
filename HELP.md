@@ -28,22 +28,24 @@ Cirque now supports phone, tablet, Android Auto, and Android TV from one shared 
 20. [Mini-Player](#mini-player)
 21. [Playing Screen](#playing-screen)
 22. [Queue, Shuffle, And Repeat](#queue-shuffle-and-repeat)
-23. [Radio](#radio)
-24. [Internet Radio Stations](#internet-radio-stations)
-25. [Download Network And Storage Settings](#download-network-and-storage-settings)
-26. [Streaming Quality](#streaming-quality)
-27. [Bit-Perfect USB Playback](#bit-perfect-usb-playback)
-28. [Loudness Levelling](#loudness-levelling)
-29. [Audio Quality Badges](#audio-quality-badges)
-30. [Background Playback And System Controls](#background-playback-and-system-controls)
-31. [Bluetooth Audio](#bluetooth-audio)
-32. [Pulse](#pulse)
-33. [Donationware](#donationware)
-34. [Troubleshooting](#troubleshooting)
-35. [Privacy And Online Lookups](#privacy-and-online-lookups)
-36. [Glossary](#glossary)
-37. [What Is Still Planned](#what-is-still-planned)
-38. [Project Tracking](#project-tracking)
+23. [Resume On Another Device](#resume-on-another-device)
+24. [Continue On Another Device](#continue-on-another-device)
+25. [Radio](#radio)
+26. [Internet Radio Stations](#internet-radio-stations)
+27. [Download Network And Storage Settings](#download-network-and-storage-settings)
+28. [Streaming Quality](#streaming-quality)
+29. [Bit-Perfect USB Playback](#bit-perfect-usb-playback)
+30. [Loudness Levelling](#loudness-levelling)
+31. [Audio Quality Badges](#audio-quality-badges)
+32. [Background Playback And System Controls](#background-playback-and-system-controls)
+33. [Bluetooth Audio](#bluetooth-audio)
+34. [Pulse](#pulse)
+35. [Donationware](#donationware)
+36. [Troubleshooting](#troubleshooting)
+37. [Privacy And Online Lookups](#privacy-and-online-lookups)
+38. [Glossary](#glossary)
+39. [What Is Still Planned](#what-is-still-planned)
+40. [Project Tracking](#project-tracking)
 
 ## Confirm You Are On The Right Build
 
@@ -356,6 +358,17 @@ Home is the quick browsing screen. It loads shelves that are useful for starting
 - Home does not show the raw server URL during normal connected state.
 - The Home shortcut chips wrap onto extra lines when the phone screen is too narrow.
 - When Offline Mode is on, Home shows an offline message instead of contacting the server.
+- `Recently Played` folds songs played in a row from one album into one album tile. Tap it to open the album. `View History` still lists every song, and the history keeps the last 100 plays.
+
+### New Releases
+
+With the New Releases plugin on your server, Cirque shows what your artists have released and what you're missing. The plugin checks MusicBrainz once a week.
+
+1. On Home, `New from your artists` lists albums released in the last few weeks and announced ones, marked `Upcoming` or `In library`. Tap one to open the artist.
+2. On an artist page, `Missing albums` lists the albums and EPs you don't have. Tap one to see it on MusicBrainz.
+3. `Settings` > `New Releases` switches the Home card and the artist rows on or off, and lists artists the plugin skipped: ones with no MusicBrainz artist ID in their tags, and ones whose ID MusicBrainz doesn't know. Tag them with MusicBrainz Picard and rescan to include them.
+
+Nothing appears on servers without the plugin, and the `New Releases` settings page stays hidden.
 
 ## Library Albums
 
@@ -959,6 +972,48 @@ The saved playlist is created on the connected Navidrome server for the current 
 ### Queue restore
 
 Cirque saves queue items, current index, approximate position, shuffle, and repeat. If playback is recreated, Cirque restores the queue. Position restore is approximate because it is saved periodically.
+
+## Resume On Another Device
+
+Cirque Connect lets you carry on listening on another device. Start an album on your phone, then open Cirque on your PC or TV and pick up at the same song and second.
+
+### How to use it
+
+1. Play something in Cirque on one device, for example your phone.
+2. Pause it, or just leave it playing.
+3. Open Cirque on another device signed in to the same server and user, for example Cirque on your TV or Cirque Desktop on your PC.
+4. A bar appears at the top saying **Resume from** and the other device's name, with the song and position.
+5. Tap **Resume** to load the whole queue and continue from that point. Tap **X** to dismiss it.
+
+### Notes
+
+- While Cirque plays, it saves the queue, the current song and the position to your server about every 30 seconds, and whenever you pause, skip or seek.
+- This uses the server's standard play queue, so it works on any Navidrome server.
+- Opening Cirque never overwrites the queue another device left; Cirque saves only after you start playing there.
+- Podcast episodes and internet radio are not synced.
+- On Android TV the bar appears on Home.
+- **Settings > Cirque Connect** turns sync off and sets the name your other devices see for this one.
+- The offer appears only for queues saved in the last 7 days, and not when this device is already at the same song and position.
+
+## Continue On Another Device
+
+Send what's playing to another of your devices in one step. The other device carries on at the same song and second, and this one pauses.
+
+### How to use it
+
+1. Open Cirque on the device you want to listen on, for example Cirque Desktop on your PC or Cirque on your TV. Leave it open.
+2. On the device that is playing, open **Now Playing**.
+3. Tap **Continue On Another Device**. On a TV, choose **Continue On**.
+4. Pick the device from the list.
+5. The other device starts the same queue at the same point, and this one pauses.
+
+### Notes
+
+- This needs a server with the Cirque Connect extension (Navidrome Experimental). On other servers the button stays hidden, and Resume On Another Device still works.
+- A device is listed while Cirque is open on it. On a phone, Cirque must be on screen to receive; music keeps playing when you leave it, but the phone stops being listed.
+- Podcast episodes and internet radio can't be sent.
+- **Settings > Cirque Connect** turns Continue On off for this device and sets the name your other devices see.
+- If a device is missing from the list, open Cirque on it and wait a few seconds.
 
 ## Radio
 

@@ -1,5 +1,29 @@
 # Cirque Release Notes
 
+## 0.1.219
+
+This release adds Cirque Connect, New Releases and album tiles in Recently Played.
+
+### Cirque Connect
+
+- **Resume on another device:** while Cirque plays, it saves the queue, the current song and the position to your server. Open Cirque on another device signed in to the same server and user (your TV, or Cirque Desktop on your PC) and a `Resume from` bar offers to carry on at the same song and second. This uses the server's standard play queue, so it works on any Navidrome server. Opening Cirque never overwrites the queue another device left.
+- **Continue on another device:** on a Navidrome Experimental server with Cirque Connect, `Now Playing` has `Continue On Another Device` (`Continue On` on Android TV). Pick a device that has Cirque open and it takes over at the same point while this one pauses. On a phone, Cirque must be on screen to receive.
+- `Settings` > `Cirque Connect` turns both off and sets the name your other devices see for this one. Podcast episodes and internet radio are not synced.
+
+### New Releases
+
+- With the [New Releases plugin](https://github.com/RFLundgren/navidrome-new-releases) on your server, Home shows `New from your artists`: albums by artists in your library released in the last few weeks, and announced ones. Tap one to open the artist.
+- Artist pages show `Missing albums`, the albums and EPs you don't have. Tap one to see it on MusicBrainz.
+- `Settings` > `New Releases` switches each one off and lists artists the plugin skipped because their MusicBrainz ID is missing or unknown. Nothing appears on servers without the plugin.
+
+### Recently Played
+
+- Songs played in a row from one album now fold into a single album tile on Home; tap it to open the album. Single songs stay as song tiles, `View History` still lists every song, and the history keeps the last 100 plays.
+
+### Help And Privacy
+
+- New Help sections for Resume On Another Device, Continue On Another Device and New Releases. The privacy policy now covers what Cirque Connect sends to your server.
+
 ## 0.1.218
 
 This release adds internet radio stations, Artist Radio and Song Radio, playlist groups and a set of lyrics, resume and direct-USB improvements since 0.1.205. It has not been through the same long hardware testing as 0.1.205's FLAC bit-perfect playback, so please report anything odd.

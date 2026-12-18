@@ -1,6 +1,6 @@
 # Cirque Privacy Policy
 
-Last updated: 17 December 2026
+Last updated: 18 December 2026
 
 Cirque is a music player for Navidrome and other Subsonic-compatible servers that you run yourself. Cirque has no accounts of its own, no ads, no analytics and no tracking. The developer does not receive any of your data.
 
@@ -26,6 +26,10 @@ Cirque does not store your server password after a successful save. It stores th
 ## Data Sent To Your Server
 
 Cirque sends requests to the server that you configure. Those requests include normal music-client actions such as browsing, searching, streaming, downloading, starring, playlist editing, and scrobbling play progress. That server is run by you or by someone you choose, and its own privacy terms apply.
+
+Cirque Connect saves your play queue (songs, current song and position) to your server while you play, together with the name you give this device in `Settings` > `Cirque Connect`, so your other devices can resume it. On a server with Continue On, Cirque also keeps a connection open to your server while it is on screen, sending a random device ID and that name so your other devices can list it. Both can be turned off in `Settings` > `Cirque Connect`, and nothing goes anywhere but your server.
+
+New Releases cards are read from your server. The New Releases plugin on your server contacts MusicBrainz; Cirque itself only opens a MusicBrainz page in your browser when you tap a missing album.
 
 Artist Radio and Song Radio only ask your server for similar songs. Your server may look up similar artists online (for example on Last.fm) using its own settings; Cirque itself contacts no other service for radio.
 
