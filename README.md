@@ -90,6 +90,28 @@ Version `0.1.198` added bit-perfect USB DAC playback and the podcast and Pulse w
 - **Pulse and podcasts:** a Podcast Story page, episode details, downloaded podcast plays counted, and better played/resume reporting.
 - **Android Auto:** more reliable compact artwork and automatic recovery from stale sources.
 
+## Cirque Connect: Carry On Listening On Another Device
+
+New in 0.1.219. Start an album on your phone, then pick it up on your TV or PC at the same song and second.
+
+- **Resume from another device:** while Cirque plays, it saves the queue, the current song and the position to your server (about every 30 seconds, and whenever you pause, skip or seek). Open Cirque on another device signed in to the same server and user, such as Cirque on your TV or [Cirque Desktop](https://github.com/RFLundgren/Cirque_Desktop_Release) on your PC. A `Resume from` bar names the other device, the song and the position; tap `Resume` to carry on, or `X` to dismiss it. This uses the server's standard play queue, so it works on **any Navidrome server**. Opening Cirque never overwrites the queue another device left.
+- **Continue On:** on a Navidrome Experimental server (`develop`) with the Cirque Connect extension, open `Now Playing` and tap `Continue On Another Device` (`Continue On` on Android TV). Pick a device that has Cirque open, and it starts the same queue at the same point while this one pauses. A phone is listed while Cirque is on screen; music keeps playing when you leave it, but the phone stops being listed.
+- **Settings:** `Settings` > `Cirque Connect` turns sync and Continue On off and sets the name your other devices see for this one. The Continue On switch only appears when the server supports it.
+- Podcast episodes and internet radio are not synced.
+
+## New Releases: New And Missing Albums From Your Artists
+
+New in 0.1.219. Needs the [New Releases plugin](https://github.com/RFLundgren/navidrome-new-releases) on your server, which checks MusicBrainz once a week for every artist in your library.
+
+- **New from your artists** on Home: albums released in the last few weeks and announced ones, marked `Upcoming` or `In library`. Tap one to open the artist.
+- **Missing albums** on artist pages: the albums and EPs you don't have. Tap one to see it on MusicBrainz.
+- **Settings** > **New Releases** switches the Home card and the artist rows on or off, and lists artists the plugin skipped because they have no MusicBrainz artist ID in their tags, or one MusicBrainz doesn't know. Tag them with MusicBrainz Picard and rescan to include them.
+- On servers without the plugin nothing appears and the settings page stays hidden.
+
+## Recently Played Grouped By Album
+
+New in 0.1.219. Songs you played in a row from one album fold into one album tile in Recently Played on Home; tap it to open the album. Single songs stay as song tiles, `View History` still lists every song, and the history keeps the last 100 plays.
+
 ## Bit-Perfect USB Notes
 
 - It needs a USB DAC that Android exposes as a USB Audio Class device. It's tested on a FiiO BTR17.
@@ -121,6 +143,7 @@ Cirque works with standard Navidrome for the core Subsonic-style music client ex
 - Offline album and playlist downloads to the phone/tablet
 - Android Auto core browsing/playback and downloaded collection playback
 - Themes, accent colours, display settings, and audio profiles
+- Cirque Connect: Resume from another device
 
 ### Requires Navidrome Experimental Or Companion Plugins
 
@@ -139,6 +162,9 @@ Important: not every experimental feature is available in every navidrome-experi
 | On-demand plugin actions | `develop` only | Manual plugin/server actions where supported |
 | Skip / auto-pass disliked songs | `develop` only | Skipped-track indicators and automatic skip behaviour |
 | Genre exploration and genre merging | `develop` only | Richer genre browsing and cleaner server genre data |
+| Playlist groups | `develop` only | Grouped Playlists list, Move to group, and a group box when saving |
+| Cirque Connect: Continue On | `develop` only | Sending what's playing to another open Cirque app |
+| New Releases | Navidrome with plugin task queues and actions (such as `develop`) plus the New Releases plugin | New from your artists on Home and Missing albums on artist pages |
 
 Experimental repositories:
 
@@ -146,6 +172,7 @@ Experimental repositories:
 - AI auto tagging plugin: [RFLundgren/AI-auto-tagging-plugin](https://github.com/RFLundgren/AI-auto-tagging-plugin)
 - AI mood playlists plugin: [RFLundgren/AI-Mood-Playlists-Plugin](https://github.com/RFLundgren/AI-Mood-Playlists-Plugin)
 - Pulse plugin and insight system: [RFLundgren/pulse](https://github.com/RFLundgren/pulse)
+- New Releases plugin: [RFLundgren/navidrome-new-releases](https://github.com/RFLundgren/navidrome-new-releases)
 
 ## Pulse Notes
 
