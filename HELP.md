@@ -19,33 +19,38 @@ Cirque now supports phone, tablet, Android Auto, and Android TV from one shared 
 11. [Library Playlists](#library-playlists)
 12. [Library Favorites](#library-favorites)
 13. [Library Downloads](#library-downloads)
-14. [Skip / Dislike Songs](#skip--dislike-songs)
-15. [Library AI Tags](#library-ai-tags)
-16. [Library Podcasts](#library-podcasts)
-17. [Library Folders](#library-folders)
-18. [Search](#search)
-19. [Album Detail And Starting Playback](#album-detail-and-starting-playback)
-20. [Mini-Player](#mini-player)
-21. [Playing Screen](#playing-screen)
-22. [Queue, Shuffle, And Repeat](#queue-shuffle-and-repeat)
-23. [Resume On Another Device](#resume-on-another-device)
-24. [Continue On Another Device](#continue-on-another-device)
-25. [Radio](#radio)
-26. [Internet Radio Stations](#internet-radio-stations)
-27. [Download Network And Storage Settings](#download-network-and-storage-settings)
-28. [Streaming Quality](#streaming-quality)
-29. [Bit-Perfect USB Playback](#bit-perfect-usb-playback)
-30. [Loudness Levelling](#loudness-levelling)
-31. [Audio Quality Badges](#audio-quality-badges)
-32. [Background Playback And System Controls](#background-playback-and-system-controls)
-33. [Bluetooth Audio](#bluetooth-audio)
-34. [Pulse](#pulse)
-35. [Donationware](#donationware)
-36. [Troubleshooting](#troubleshooting)
-37. [Privacy And Online Lookups](#privacy-and-online-lookups)
-38. [Glossary](#glossary)
-39. [What Is Still Planned](#what-is-still-planned)
-40. [Project Tracking](#project-tracking)
+14. [Use Cirque Without A Server](#use-cirque-without-a-server)
+15. [Music Files On This Phone](#music-files-on-this-phone)
+16. [Skip / Dislike Songs](#skip--dislike-songs)
+17. [Library AI Tags And My Tags](#library-ai-tags-and-my-tags)
+18. [Library Podcasts](#library-podcasts)
+19. [Library Folders](#library-folders)
+20. [Search](#search)
+21. [Album Detail And Starting Playback](#album-detail-and-starting-playback)
+22. [Mini-Player](#mini-player)
+23. [Playing Screen](#playing-screen)
+24. [Queue, Shuffle, And Repeat](#queue-shuffle-and-repeat)
+25. [Resume On Another Device](#resume-on-another-device)
+26. [Continue On Another Device](#continue-on-another-device)
+27. [Control Another Device](#control-another-device)
+28. [Casting To Chromecast](#casting-to-chromecast)
+29. [Radio](#radio)
+30. [Sonic Radio And Journey](#sonic-radio-and-journey)
+31. [Internet Radio Stations](#internet-radio-stations)
+32. [Download Network And Storage Settings](#download-network-and-storage-settings)
+33. [Streaming Quality](#streaming-quality)
+34. [Bit-Perfect USB Playback](#bit-perfect-usb-playback)
+35. [Loudness Levelling](#loudness-levelling)
+36. [Audio Quality Badges](#audio-quality-badges)
+37. [Background Playback And System Controls](#background-playback-and-system-controls)
+38. [Bluetooth Audio](#bluetooth-audio)
+39. [Pulse](#pulse)
+40. [Donationware](#donationware)
+41. [Troubleshooting](#troubleshooting)
+42. [Privacy And Online Lookups](#privacy-and-online-lookups)
+43. [Glossary](#glossary)
+44. [What Is Still Planned](#what-is-still-planned)
+45. [Project Tracking](#project-tracking)
 
 ## Confirm You Are On The Right Build
 
@@ -63,7 +68,7 @@ Use this section after installing a new APK, especially if a feature appears to 
 ### Current release APK (when built from source)
 
 ```text
-app/build/outputs/apk/release/cirque-release.apk
+app/build/outputs/apk/github/release/cirque-release.apk
 ```
 
 ### Note
@@ -124,7 +129,7 @@ https://music.example.com:8443
 
 ## First Run Setup
 
-First Run Setup appears automatically when no server is saved.
+On a phone, tap `Connect A Server` on the first screen, or open `Settings` > `Connection`. On Android TV, First Run Setup appears automatically when no server is saved. No server? See [Use Cirque Without A Server](#use-cirque-without-a-server).
 
 ### How to use it
 
@@ -266,6 +271,7 @@ Connection also includes automatic profile selection. You can choose which saved
 - `Audio Profiles`: EQ and effect presets. Greyed out while `Bit-perfect USB` is on, because
   processing would change the audio.
 - `About & Support`: version, package, current device support, licenses, and donationware links.
+- `Sonic Radio & Journey`: turns Sonic Radio and Journey on or off and sets the Sonic Radio length. Shown only when your server offers sound similarity.
 - `Diagnostics`: troubleshooting logs, support bundles, and the USB DAC checks, probes and test
   tone.
 
@@ -365,10 +371,22 @@ Home is the quick browsing screen. It loads shelves that are useful for starting
 With the New Releases plugin on your server, Cirque shows what your artists have released and what you're missing. The plugin checks MusicBrainz once a week.
 
 1. On Home, `New from your artists` lists albums released in the last few weeks and announced ones, marked `Upcoming` or `In library`. Tap one to open the artist.
-2. On an artist page, `Missing albums` lists the albums and EPs you don't have. Tap one to see it on MusicBrainz.
-3. `Settings` > `New Releases` switches the Home card and the artist rows on or off, and lists artists the plugin skipped: ones with no MusicBrainz artist ID in their tags, and ones whose ID MusicBrainz doesn't know. Tag them with MusicBrainz Picard and rescan to include them.
+2. On an artist page, `Latest` shows the artist's announced and new releases, and who joined or left the band in the last two years (plugin 0.2.0 or later). `Until` means the last date they were in the band; MusicBrainz doesn't say why.
+3. `Missing albums` lists the albums and EPs you don't have. Tap one to see it on MusicBrainz.
+4. `Settings` > `New Releases` switches the Home card, Latest and Missing albums on or off, and lists artists the plugin skipped: ones with no MusicBrainz artist ID in their tags, and ones whose ID MusicBrainz doesn't know. Tag them with MusicBrainz Picard and rescan to include them.
 
 Nothing appears on servers without the plugin, and the `New Releases` settings page stays hidden.
+
+### Live Gigs
+
+With the Live Gigs plugin on your server, Cirque shows upcoming gigs by the artists in your library. The plugin asks JamBase once a day.
+
+1. On Home, tap `Live Gigs` in Quick Actions. Choose near home, `Everywhere (all tours)`, `Europe` or one country, and search by artist, venue or city.
+2. Tap `Tickets` or `Details` to open the page in your browser. Tap an artist to open their page.
+3. Home shows the next gigs near you, or in your country when there are none nearby. Artist pages show each artist's next gigs, with `See All` for the rest.
+4. `Settings` > `Live Gigs` switches the page, the Home card and the artist pages on or off, sets how far ahead to show (the next 1 to 6 months, or everything the server has), and lists artists the plugin skipped.
+
+Whoever runs the server enters a JamBase key and a home city on the plugin's page in Navidrome. Nothing appears on servers without the plugin. Live Gigs is on phones and tablets, not on Android TV. Concert data by JamBase.
 
 ## Library Albums
 
@@ -477,6 +495,19 @@ On a Navidrome Experimental server that has playlist groups, Library > Playlists
 
 Groups belong to the playlist's owner. Playlists shared with you stay in `Shared with me` and ignore their group. A group name can be up to 100 characters and cannot contain `/`. Plugins that build playlists (AI Mood Playlists and AI Daily Mixes, 0.4.0 or later) file new playlists in a group but never move one you have re-filed. Nothing changes on a server without playlist groups.
 
+### Smart playlists
+
+A smart playlist fills itself from rules and stays up to date as your library, ratings and plays change. The editor appears on phones and tablets, on Navidrome Experimental servers that support it.
+
+1. In Library > Playlists tap `New Smart Playlist`. To change an existing one, open it and tap `Edit Rules`, or choose `Edit rules...` from its three-dot menu.
+2. Give it a name, then tap `Add Rule` and pick a field, a condition and a value. Choose whether songs must match `all` or `any` of the rules; `Add Group` adds a set of rules with its own `all` or `any`.
+3. Choose the sort order and, if you like, a limit. The bottom line shows how many songs match, and `Preview` lists the first of them.
+4. Tap `Save`.
+
+To start from a mix, make your choices in Home > Smart Mix Builder and tap `Make A Smart Playlist`. `Edit As Text` shows the same rules as an `.nsp` file; rules the editor has no controls for are kept as they are.
+
+A playlist that comes from an `.nsp` file on the server shows a warning, because the next library scan puts the file's rules back. Turn off Auto-import for it on Navidrome's web page to keep your changes. You can only edit smart playlists you own, unless you are an administrator of the server.
+
 ### Clear a playlist
 
 1. Open the playlist and tap `Clear` (or, in Library, open the playlist's three-dot menu and choose `Clear All Songs...`).
@@ -576,6 +607,55 @@ You can also turn on `Settings` > `Offline Mode` > `Offline Downloads`. With Off
 4. Tap `Retry` if the list is empty.
 5. If a downloaded item still does not play offline, remove it and download it again while connected to the server.
 
+## Use Cirque Without A Server
+
+Play the music stored on your phone with no Navidrome server at all.
+
+### How to use it
+
+1. Open Cirque. With no server saved, it opens on your phone's music. There is nothing to choose.
+2. Tap `Allow Access To Music` and allow Music and audio.
+3. Browse by `Albums`, `Artists` or `Songs` and tap a song to play it.
+
+### Note
+
+- Home, Search and the pages that need a server are hidden.
+- A saved server that is switched off or can't be reached changes nothing: Cirque only works this way when no server is saved.
+- To stop using a server, open `Settings` > `Connection` and tap `Clear Current Profile`. Cirque asks first. When it was your only server, Cirque switches to the music on this phone:
+  - Your downloads are kept, under `Library` > `Downloads`.
+  - Songs in the queue that aren't downloaded are taken out.
+  - Plays that haven't reached the server yet are kept, and sent if you connect the same server and user again.
+  - To connect it again you need its address, your username and your password.
+- To add a server later, open `Settings` > `Connection`. Once it is saved, everything comes back and your phone's music stays under `Library` > `On This Phone`.
+- Android TV needs a server, so it doesn't offer this.
+
+## Music Files On This Phone
+
+Cirque can play the music files already stored on your phone, not just songs from your server. It works with no server connection and in Offline Mode.
+
+### How to use it
+
+1. Open `Settings` > `Offline & Downloads` and set `Music On This Phone` to `On`. It is off until you turn it on.
+2. Open `Library` and tap `On This Phone` (the last section chip). In Downloads, tap `Music On This Phone`.
+3. The first time, tap `Allow Access To Music` and allow Music and audio.
+4. Choose `Albums`, `Artists` or `Songs`. Tap an album or artist to open it, and `Back` to return. The search box searches the list you are looking at, so choose `Songs` to find a song by its title.
+5. Tap a song to play it; the queue becomes the songs in the list, so Next carries on down the list. `Shuffle All` plays everything in the list in random order. The menu on a song, album or artist has `Play` and `Add to queue`.
+6. Pull down to refresh after copying new files to the phone.
+
+### Note
+
+- Cirque plays FLAC, MP3, M4A, AAC, OGG, Opus, WAV and AIFF files. They come from Android's media library, so files in the Music, Download and other shared folders appear; files in an app's private folder do not.
+- The songs play through the same player, queue and Now Playing as server songs.
+- Bit-perfect: with a USB DAC attached and Direct USB on, FLAC, WAV and AIFF files go to the DAC untouched, exactly like downloads. Keep the app volume at 100%.
+- These files stay on the phone: nothing about them is sent to your server. They are not scrobbled, can't be favourites, aren't part of Cirque Connect's saved queue, have no lyrics, and Sonic Radio and casting don't work on them.
+- Android TV doesn't show this section.
+
+### If songs do not appear
+
+1. Check that Cirque is allowed to read Music and audio in the phone's app settings.
+2. Check the files are a supported type.
+3. Files copied very recently may take a moment to reach Android's media library. Pull down to refresh.
+
 ## Skip / Dislike Songs
 
 Skip / Dislike Songs is a server-specific feature supported by navidrome-experimental and Cirque. Standard Navidrome does not expose this feature, so Cirque hides Skip / Unskip actions unless the connected server confirms support. When available, it lets you mark individual songs so Cirque avoids auto-playing them while still allowing you to play them deliberately when you choose.
@@ -624,7 +704,7 @@ Library AI Tags and My Tags appear only when the connected server supports the r
 - AI Tags are read from the fork-specific Subsonic AI tag endpoints used by the AI auto-tagging workflow. Cirque splits AI Tags into Genre, Language, and Mood by the server tag prefixes `genre:`, `language:`, and `mood:`.
 - My Tags are read from the fork-specific Subsonic My Tags endpoints and show tags manually added by the current user in navidrome-experimental.
 - Cirque probes the server before showing each tag section. If the matching endpoint is missing or returns an error, that section is hidden.
-- The current Android view lists tag names and lets you browse the songs behind each tag. Prefixes are hidden in the UI, so `mood:Chill` appears as `Chill` under Mood. Tag entries use the same deterministic gradient artwork style as Library Genres, with the tag name shown inside the gradient tile so the list is easier to scan visually. It does not yet show per-tag counts because the current Subsonic tag endpoints return names, not counts.
+- The current Android view lists tag names and lets you browse the songs behind each tag. Prefixes are hidden in the UI, so `mood:Chill` appears as `Chill` under Mood. Tag entries use the same deterministic gradient artwork style as Library Genres, with the tag name shown inside the gradient tile so the list is easier to scan visually. Under each name the card shows how many songs carry the tag and how many albums (an album counts when at least half its songs have the tag), the same numbers as the web page's AI Tags and My Tags pages. The counts need a Navidrome Experimental server from December 2026 or later (`getAllUserTags` / `getAllMyTags` with `withCounts=true`); older servers show the plain `AI tag` or `My tag` label.
 - AI Tags and My Tags are separate on the server. A tag can exist in one section without appearing in the other.
 
 ### If AI Tags or My Tags is missing
@@ -719,10 +799,14 @@ Search finds artists, albums, and tracks.
 9. When the search box is empty, tap a recent search to run it again.
 10. Tap `Clear` beside Recent Searches to remove the recent search list.
 11. Swipe down from the top of Search to rerun the current search without changing the text.
+12. To find a song by its words, type a line you remember. The `Lyrics` list at the bottom shows songs
+    with a line like it, best match first. A few wrong words are fine.
 
 ### Note
 
 - Recent searches are saved only after a search returns results.
+- The `Lyrics` list needs a Navidrome Experimental server from December 2026 or later. It covers lyrics
+  in your music files and in lyrics files next to them, not lyrics Cirque found online.
 - Starting a track from Search creates a queue from the Tracks results.
 - Next and previous follow the Tracks results queue after playback starts.
 - Search track rows include the vertical three-dot song menu for adding that song to a playlist.
@@ -878,8 +962,12 @@ the queue are not touched.
   show it.
 - Cirque asks your server first. It only reads: nothing on the server or in your music files is
   changed. Lyrics embedded in a file or in a `.lrc` beside it appear once Navidrome has them.
-- If the server has none, Cirque asks LRCLIB (lrclib.net), a free lyrics database, sending only
-  the song's title, artist, album and length.
+- If the server has none, or its lyrics have no word times, Cirque asks LRCLIB (lrclib.net), a free
+  lyrics database, sending only the song's title, artist, album and length.
+- When the lyrics have a time for every word, the current line lights up word by word, like karaoke.
+  Your server's lyrics show straight away; an online version with word times replaces them a moment
+  later, and only if its words and length match your song. Many songs have no word times anywhere, and
+  follow the song line by line.
 - Timed lyrics scroll with the song and highlight the current line: it is larger, bold and in the
   accent colour, lines already sung are dimmed, and lines still to come are a little brighter, as in
   Cirque Desktop. Tap a line to jump there. Untimed lyrics are shown as plain text.
@@ -890,6 +978,8 @@ the queue are not touched.
   `Look again` asks again.
 - To remove the panel completely, tap `Hide lyrics` in `Settings` > `Display`. With lyrics off,
   Cirque does not look lyrics up anywhere.
+- Tap `Light up whole lines only` in `Settings` > `Display` to turn word-by-word lyrics off. Songs that
+  already have lyrics are then not looked up online.
 - Turn off `Online lyrics lookup` to use only your server's lyrics, or `Clear kept lyrics`, in
   `Settings` > `Display`.
 
@@ -1003,8 +1093,8 @@ Send what's playing to another of your devices in one step. The other device car
 
 1. Open Cirque on the device you want to listen on, for example Cirque Desktop on your PC or Cirque on your TV. Leave it open.
 2. On the device that is playing, open **Now Playing**.
-3. Tap **Continue On Another Device**. On a TV, choose **Continue On**.
-4. Pick the device from the list.
+3. Tap **Continue On Another Device**. On a TV, choose **Continue On**. (On a server with remote control the button is **Your Devices: Continue On or Control**, and **Devices** on a TV.)
+4. Pick the device from the list (with remote control, choose **Continue On** under it).
 5. The other device starts the same queue at the same point, and this one pauses.
 
 ### Notes
@@ -1014,6 +1104,54 @@ Send what's playing to another of your devices in one step. The other device car
 - Podcast episodes and internet radio can't be sent.
 - **Settings > Cirque Connect** turns Continue On off for this device and sets the name your other devices see.
 - If a device is missing from the list, open Cirque on it and wait a few seconds.
+
+## Control Another Device
+
+Use Cirque as the remote for your PC, TV or another phone: see what it is playing, and play, pause, skip, seek and change its volume from here. Your other devices can control this one the same way.
+
+### How to use it
+
+1. Open Cirque on the other device (or Cirque Desktop on your PC) and play something.
+2. If nothing is playing on this device, a **Playing on** bar appears with the device's name and the song. Tap **Control**. On a TV the bar is on Home.
+3. Or open **Now Playing**, tap **Your Devices: Continue On or Control** (**Devices** on a TV), and choose **Control** under the device. The list shows what each device is playing.
+4. The remote shows the song and cover, previous, play or pause, next, a seek bar and a volume slider. On a TV, use **Back 15 s**, **Forward 15 s** and **Volume −** / **Volume +**.
+5. Tap **Close** to put the remote away. The device keeps playing.
+
+### Notes
+
+- This needs a Navidrome Experimental server with Cirque Connect remote control (December 2026 or later). On other servers nothing appears.
+- This phone stays reachable while Cirque is on screen, while music plays in the background, and for 10 minutes after it stops, so your other devices can pause and resume it.
+- Volume changes this device's media volume. Cirque Desktop's volume belongs to Windows, so it has no volume slider.
+- **Settings > Cirque Connect > Remote control** turns this off: this device then neither controls nor can be controlled. Continue On must be on.
+- If a device is missing from the list, open Cirque on it and wait a few seconds.
+
+## Casting To Chromecast
+
+Play your music on a Chromecast, a Google or Nest speaker or display, an Android TV with Chromecast built in, or a speaker group. The speaker streams straight from your Navidrome server and your phone becomes the remote.
+
+### How to use it
+
+1. Open **Now Playing** and tap the cast button to the left of the song title.
+2. Pick a speaker, TV or speaker group. Cirque lists the ones on the same Wi-Fi as your phone.
+3. The queue and the place in the song move to the speaker, and it carries on playing (or waits, if you had paused).
+4. Play, pause, skip, seek, the queue and Sonic Radio now control the speaker, and so do the notification, the lock screen and Android Auto. The phone's volume buttons turn the speaker up and down, and Now Playing shows a speaker volume slider and a mute button.
+5. To stop, tap the cast button and choose **Stop Casting**. The song comes back to your phone at the same place, paused. Press play to carry on here.
+
+### Notes
+
+- The speaker shows the song title, artist, album and cover art.
+- The speaker fetches the music from your server itself, so it must be able to reach the server address Cirque uses. A local address (for example `192.168.x.x`) works at home. A Tailscale or other VPN address only works if the speaker can reach it too.
+- Downloaded songs are streamed from the server when cast, because the speaker can't read files on your phone.
+- Formats Chromecast devices can't play (such as WMA, ALAC and DSD) and files above 96 kHz are sent as MP3 at 320 kbps. Other songs play as the original file, unless **Streaming Quality** is set to Transcode MP3. Bit-perfect USB, audio profiles and loudness levelling only apply to playback on the phone.
+- Long queues go to the speaker about 30 songs at a time, and more are added as it plays, so Up Next can show fewer songs than the full queue while casting. The rest come back when casting stops.
+- If the speaker is switched off or the Wi-Fi drops, casting ends and the song comes back to your phone, paused. If you close Cirque while it is casting, the speaker keeps playing and Cirque picks it up again when you reopen it.
+- **Settings > Playback > Chromecast** turns casting off and hides the button. Casting needs Google Play services, and the button does not appear on Android TV.
+
+### If casting does not work
+
+- The cast button is missing: check **Settings > Playback > Chromecast**. Devices without Google Play services can't cast.
+- No speakers are listed: make sure the phone and the speaker are on the same Wi-Fi, and that the speaker appears in the Google Home app.
+- The speaker connects but nothing plays: it can't reach your server. Use a server address the speaker can reach, such as the server's local address.
 
 ## Radio
 
@@ -1039,6 +1177,31 @@ Artist Radio and Song Radio build a queue of up to 100 songs from your own libra
 Your server has no similar-artist data for that artist. Navidrome needs a Last.fm API key (`ND_LASTFM_APIKEY`) or another similar-artist source configured, and the similar artists must be in your library.
 
 Artist Radio and Song Radio are mixes of your own songs. They are not the same as the internet radio stations on the Radios tab; see [Internet Radio Stations](#internet-radio-stations).
+
+## Sonic Radio And Journey
+
+On a server with a sound analysis plugin such as [AudioMuse-AI](https://github.com/NeptuneHub/AudioMuse-AI-NV-plugin), Sonic Radio plays songs that sound like a song, and Journey plays a path of songs that moves gradually from one song's sound to another's. Song Radio goes by similar artists; these go by the sound itself.
+
+### How to use it
+
+1. Sonic Radio: open the menu (three dots) on any song row and choose `Sonic Radio`. That song plays first, then songs that sound like it.
+2. From Now Playing: tap `Sonic Radio: More Like This` (`Sonic Radio` on a TV). The current song keeps playing and Up Next is replaced with songs that sound like it.
+3. Journey: open one song's menu and choose `Start Journey Here`. Then open another song's menu, anywhere in the app, and choose `End Journey Here`. Cirque plays the first song, a path of about 25 songs between them, and the second song last.
+4. To change the start, choose `Start Journey Here Instead` on another song. To give up, choose `Cancel Journey`.
+
+### Settings
+
+`Settings > Sonic Radio & Journey` turns both off on this device and sets how many songs Sonic Radio queues: `25`, `50` (the default) or `100`, or `Continuous`. Continuous adds up to 25 more songs that sound like the last one whenever three or fewer are left, and stops when you play something else.
+
+### Notes
+
+- These only appear when your server offers sound similarity (the OpenSubsonic `sonicSimilarity` extension), which Navidrome does while a sound analysis plugin is enabled and loaded. Without it the menu items, the Now Playing button and the settings page stay hidden.
+- The plugin has to analyse each song first. Until it has, that song has no matches and Cirque says so. While your server is still analysing your library, results get better as it goes.
+- They need your server, so they are hidden in Offline Mode. On Android TV, Sonic Radio is on Now Playing; Journey is in song menus on phones and tablets.
+
+### If Sonic Radio is missing
+
+In Navidrome's web page, open your user menu > `Plugins` and check that the sound analysis plugin is switched on, shows no error, and points at your analysis server. Then open Cirque's Settings again.
 
 ## Internet Radio Stations
 
@@ -1520,7 +1683,7 @@ This is expected. Cirque stores token/salt credentials, not the raw password. Re
 
 1. Confirm the launcher app says `Cirque`.
 2. Confirm About shows package `com.cirque.music`.
-3. Confirm About shows the expected debug version.
+3. Confirm About shows the expected version.
 4. Restart Cirque.
 5. If the old prototype is installed, uninstall `com.navidromestreamer`.
 
@@ -1593,7 +1756,7 @@ If Offline Mode is enabled, Library intentionally opens to Downloads and does no
 
 - Cirque has no advertising, analytics or tracking. It talks to the Navidrome server you
   configure, and your listening history and personal details are never sent anywhere else.
-- Lyrics: when your server has none for a song, Cirque asks LRCLIB (lrclib.net), sending only
+- Lyrics: when your server has none for a song, or none with word times, Cirque asks LRCLIB (lrclib.net), sending only
   the song's title, artist, album and length. Turn it off with `Online lyrics lookup` in
   `Settings` > `Display`.
 - AutoEQ import downloads headphone correction profiles from the AutoEQ project on GitHub, only
@@ -1603,6 +1766,10 @@ If Offline Mode is enabled, Library intentionally opens to Downloads and does no
 - Internet radio stations play straight from each station's own server (not through Navidrome), so
   that server sees your IP address, as with any web radio player. Nothing is contacted until you
   play a station.
+- Chromecast: casting uses Google Play services to find speakers on your Wi-Fi. While you cast,
+  the speaker is given the song's stream address on your server (which includes your login
+  token), plus the title, artist, album and cover art, so it can fetch the music itself. Nothing
+  is sent until you pick a speaker. Turn it off in `Settings` > `Playback` > `Chromecast`.
 - Donation links open Stripe-hosted checkout pages in your browser.
 
 ## Glossary

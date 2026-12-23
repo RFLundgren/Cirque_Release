@@ -15,6 +15,8 @@ This notice is a practical release-readiness summary. Before a public store rele
 - AndroidX Media3 Common
 - AndroidX Media3 ExoPlayer
 - AndroidX Media3 Session
+- AndroidX Media3 Cast
+- AndroidX MediaRouter
 - AndroidX Compose Foundation
 - AndroidX Compose Material Icons Extended
 - AndroidX Compose Material3
@@ -23,6 +25,10 @@ This notice is a practical release-readiness summary. Before a public store rele
 - AndroidX Compose UI Test
 
 AndroidX libraries are generally distributed under the Apache License 2.0.
+
+## Google Play services
+
+- Google Cast SDK (`play-services-cast-framework`), used for Chromecast. It is distributed by Google under the Android Software Development Kit License and Google APIs Terms of Service, not an open-source license.
 
 ## Kotlin
 

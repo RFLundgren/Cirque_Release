@@ -1,5 +1,49 @@
 # Cirque Release Notes
 
+## 0.1.220
+
+The biggest Cirque release so far: Sonic Radio, Chromecast, remote control of your other devices, a smart playlist editor, word-by-word lyrics, live gigs, band news, and playing the music files on your phone. Many of these are new and have had little testing on real phones, so please report anything odd.
+
+### Discover
+
+- **Sonic Radio:** choose `Sonic Radio` in any song's menu to play songs that *sound* like it, or `Sonic Radio: More Like This` on Now Playing (`Sonic Radio` on Android TV) to keep the current song and refill Up Next.
+- **Journey:** choose `Start Journey Here` on one song and `End Journey Here` on another. Cirque plays about 25 songs that move gradually from the first sound to the second.
+- `Settings` > `Sonic Radio & Journey` sets the length: 25, 50 or 100 songs, or `Continuous`, which keeps adding more.
+- Both need a sound analysis plugin such as [AudioMuse-AI](https://github.com/NeptuneHub/AudioMuse-AI-NV-plugin) on your server.
+
+### Play It Anywhere
+
+- **Chromecast:** a cast button on Now Playing sends the music to a Chromecast, Google or Nest speaker, Android TV or speaker group. Your phone is the remote, including the notification, lock screen and volume buttons. When casting stops, the song comes back to the phone at the same place, paused.
+- **Cirque Connect remote control:** see what your other devices are playing and control them: previous, play or pause, next, seek and volume. They can control this one too. Needs a Navidrome Experimental server from December 2026 or later.
+
+### Playlists And Lyrics
+
+- **Smart playlist editor:** `New Smart Playlist` in `Library` > `Playlists` makes a playlist that fills itself from rules, with groups, a sort order, a limit and a live preview. `Edit Rules` changes one you own, and Smart Mix Builder can hand its choices over. Needs a Navidrome Experimental server from December 2026 or later.
+- **Word-by-word lyrics:** the current line lights up word by word when the lyrics have a time for every word. Cirque now also asks LRCLIB about songs whose server lyrics have no word times. `Settings` > `Display` turns word lighting or all online lookups off.
+- **Find a song by its words:** type a line you remember in `Search`. Needs a Navidrome Experimental server from December 2026 or later.
+
+### News From Your Artists
+
+- **Latest** on artist pages shows announced and new releases, and who joined or left the band in the last two years. Needs the [New Releases plugin](https://github.com/RFLundgren/navidrome-new-releases); lineup changes need version 0.2.0 or later of it.
+- **Live Gigs:** upcoming gigs by the artists in your library, near home, in one country, across Europe or everywhere, with ticket links. Shown on Home, artist pages and a page of their own. `Settings` > `Live Gigs` sets how many months ahead to show. Needs the Live Gigs plugin on your server. Concert data by [JamBase](https://www.jambase.com).
+
+### Music On Your Phone
+
+- **Music files on this phone:** turn on `Music On This Phone` in `Settings` > `Offline & Downloads` (off by default) to play FLAC, MP3, M4A, OGG, Opus, WAV and AIFF files stored on the phone, by album, artist or song. Nothing about them is sent to your server.
+- **No server needed:** with no server saved, Cirque opens on the phone's music by itself. Connect one at any time. Removing your only server asks first and keeps your downloads.
+
+### Also New And Fixed
+
+- AI Tags and My Tags cards show how many songs and albums carry each tag, on a Navidrome Experimental server from December 2026 or later.
+- **Fixed:** Cirque could read another plugin's data playlist, such as the New Releases one, in place of your Pulse recap.
+
+### Help, Privacy And Permissions
+
+- New Help guides for all of the above, including Control Another Device, Casting To Chromecast, Smart Playlists, Live Gigs and Music Files On This Phone.
+- Cirque asks for `Music and audio` access only when you choose to play the files on your phone.
+- Casting uses the Google Cast SDK. The privacy policy explains what a speaker is given when you cast.
+- Casting, Live Gigs, New Releases, the smart playlist editor, Journey, lyrics and music files on the device are not on Android TV.
+
 ## 0.1.219
 
 This release adds Cirque Connect, New Releases and album tiles in Recently Played.
