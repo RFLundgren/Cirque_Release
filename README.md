@@ -141,7 +141,7 @@ If Android warns that the app came from an unknown source, allow installation fr
 - Without the plugin nothing appears and the settings page stays hidden
 
 ### Live Gigs
-- Needs the Live Gigs plugin on your server, which asks JamBase once a day for gigs by the artists in your library
+- Needs the [Live Gigs plugin](https://github.com/RFLundgren/navidrome-live-gigs) on your server, which asks JamBase once a day for gigs by the artists in your library
 - **Live Gigs** in Home's Quick Actions - gigs near home, in one country, in Europe or everywhere, with search and ticket links
 - **Home** shows the next gigs near you or in your country, and **artist pages** show each artist's next gigs
 - **Settings > Live Gigs** - switches each part on or off, sets how many months ahead to show (1 to 6, or everything the server has) and lists artists the plugin skipped. Without the plugin nothing appears
@@ -329,7 +329,7 @@ Cirque works with standard Navidrome for core music playback. Some Cirque screen
 | Cirque Connect: remote control | No | navidrome-experimental `develop` from December 2026 (`cirqueConnect` version 2) |
 | Sonic Radio, More Like This and Journey | No | A sound analysis plugin such as [AudioMuse-AI](https://github.com/NeptuneHub/AudioMuse-AI-NV-plugin) v8+ enabled on Navidrome 0.62+ or navidrome-experimental (the server advertises the `sonicSimilarity` OpenSubsonic extension) |
 | New from your artists (Home), Latest and Missing albums (artist pages) | Needs the plugin | The [New Releases plugin](https://github.com/RFLundgren/navidrome-new-releases) v0.1.0+ (v0.2.0+ for lineup changes), on a Navidrome with plugin task queues and actions such as navidrome-experimental `develop` |
-| Live Gigs | Needs the plugin | The Live Gigs plugin v0.2.0+ with your own JamBase API key, on a Navidrome with plugin task queues and actions such as navidrome-experimental `develop` |
+| Live Gigs | Needs the plugin | The [Live Gigs plugin](https://github.com/RFLundgren/navidrome-live-gigs) v0.2.0+ with your own JamBase API key, on a Navidrome with plugin task queues and actions such as navidrome-experimental `develop` |
 | Chromecast casting | Yes | Not required (the speaker must be able to reach the server address) |
 | Offline album/playlist downloads to the phone | Yes | Not required |
 | Android Auto core browsing/playback and downloaded playlist playback | Yes | Not required |
@@ -362,7 +362,7 @@ Server and plugin repositories:
 - New Releases plugin: [RFLundgren/navidrome-new-releases](https://github.com/RFLundgren/navidrome-new-releases)
 - AI daily mixes plugin: [RFLundgren/AI_Daily_Mixes_Plugin](https://github.com/RFLundgren/AI_Daily_Mixes_Plugin)
 
-The Live Gigs plugin is not on GitHub at the time of this release. Until it is installed on your server, Cirque keeps Live Gigs hidden.
+Download the Live Gigs plugin from its [releases page](https://github.com/RFLundgren/navidrome-live-gigs/releases). Until it is installed on your server, Cirque keeps Live Gigs hidden.
 
 ## Connection Types
 
